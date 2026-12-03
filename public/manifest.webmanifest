@@ -1,0 +1,23 @@
+{
+  "name": "WorkerConnect",
+  "short_name": "WorkerConnect",
+  "description": "Book a nearby electrician, plumber, carpenter or painter and follow them live on the map.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en-IN",
+  "categories": ["business", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Find workers", "short_name": "Find workers", "url": "/workers" },
+    { "name": "My dashboard", "short_name": "Dashboard", "url": "/customer-dashboard" }
+  ]
+}

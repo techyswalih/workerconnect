@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://workerconnect-6aa79.web.app/sitemap.xml
