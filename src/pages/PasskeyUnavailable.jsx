@@ -1,0 +1,3 @@
+import { Link } from "react-router-dom";
+import { FaFingerprint, FaArrowLeft } from "react-icons/fa";
+export default function PasskeyUnavailable(){return <main className="wc-recovery"><section className="wc-panel wc-recovery-panel"><Link to="/login" className="wc-back"><FaArrowLeft/> Back to login</Link><div className="wc-security-icon"><FaFingerprint/></div><span className="wc-eyebrow">WEBAUTHN / FIDO2</span><h1>Passkey authentication</h1><p>Passkey sign-in is not connected to this Firebase project yet. To keep your account secure, this screen will not show a fake success state.</p><Link to="/login" className="wc-3d-button" style={{display:"inline-flex",marginTop:24}}>Continue with password</Link></section></main>}

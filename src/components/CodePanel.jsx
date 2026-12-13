@@ -20,7 +20,7 @@ function Code({ label, hint, code, state }) {
       <p className="text-xs font-bold text-muted">{label}</p>
 
       {state === "locked" ? (
-        <p className="mt-1 flex items-center justify-center gap-2 font-display text-2xl font-extrabold tracking-[0.2em] text-[#d4af37]">
+        <p className="mt-1 flex items-center justify-center gap-2 font-display text-2xl font-extrabold tracking-[0.2em] text-[#00F0FF]">
           <FaLock className="text-base" aria-hidden="true" /> ••• •••
         </p>
       ) : (

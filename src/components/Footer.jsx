@@ -6,12 +6,12 @@ import { useRegion } from "../context/RegionContext";
 import { MENTOR_EMAIL } from "../utils/supportKnowledge";
 
 const column = "space-y-2.5 text-sm";
-const link = "text-muted transition-colors hover:text-lagoon-700";
+const link = "text-on-surface-variant transition-colors hover:text-neon-cyan";
 
 export default function Footer() {
   const { region, rateSource } = useRegion();
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="mt-10 border-t border-neon-cyan/20 bg-surface-lowest/80 backdrop-blur-xl">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
@@ -21,7 +21,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="For customers">
-          <h3 className="mb-3 font-display text-base font-bold">For customers</h3>
+          <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan">For customers</h3>
           <ul className={column}>
             <li><Link to="/workers" className={link}>Find workers</Link></li>
             <li><Link to="/signup" className={link}>Create an account</Link></li>
@@ -30,7 +30,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="For workers">
-          <h3 className="mb-3 font-display text-base font-bold">For workers</h3>
+          <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan">For workers</h3>
           <ul className={column}>
             <li><Link to="/worker-register" className={link}>Join as a worker</Link></li>
             <li><Link to="/login?as=worker" className={link}>Worker log in</Link></li>
@@ -38,13 +38,13 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h3 className="mb-3 font-display text-base font-bold">Need help?</h3>
+          <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan">Need help?</h3>
           <ul className={column}>
             <li className="text-muted">Tap the Help button for instant answers.</li>
             <li><Link to="/privacy" className={link}>Privacy policy</Link></li>
             <li><Link to="/delete-account" className={link}>Delete my account</Link></li>
             <li>
-              <a href={`mailto:${MENTOR_EMAIL}`} className="font-bold text-lagoon-700 hover:underline">
+              <a href={`mailto:${MENTOR_EMAIL}`} className="font-mono font-bold text-neon-cyan hover:underline">
                 {MENTOR_EMAIL}
               </a>
             </li>
@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-line px-4 py-5 text-sm text-muted sm:px-6">
+      <div className="border-t border-outline-variant px-4 py-5 text-sm text-muted sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
           <span>© {new Date().getFullYear()} WorkerConnect</span>
           <span className="text-center text-xs">

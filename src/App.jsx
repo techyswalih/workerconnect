@@ -8,6 +8,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import ChatWidget from "./components/chat/ChatWidget";
 import PageTransition from "./components/PageTransition";
 import ScrollProgress from "./components/ScrollProgress";
+import Backdrop from "./components/Backdrop";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -31,6 +32,7 @@ function App() {
       <RegionProvider>
       <ErrorBoundary>
       <BrowserRouter>
+        <Backdrop />
         <ScrollProgress />
         <PageTransition>
         <Routes>
@@ -91,14 +93,16 @@ function App() {
         toastOptions={{
           duration: 4000,
           style: {
-            borderRadius: "4px",
-            border: "1px solid #d4af37",
-            background: "#1a1608",
-            color: "#f0d070",
+            borderRadius: "12px",
+            border: "1px solid rgba(0, 240, 255, 0.45)",
+            background: "rgba(12, 21, 43, 0.95)",
+            color: "#F1F5F9",
             fontWeight: 500,
             fontSize: "0.92rem",
+            boxShadow: "0 12px 32px -10px rgba(0, 240, 255, 0.35)",
           },
-          success: { iconTheme: { primary: "#d4af37", secondary: "#0a0a0a" } },
+          success: { iconTheme: { primary: "#00F0FF", secondary: "#050A18" } },
+          error: { iconTheme: { primary: "#F87171", secondary: "#050A18" } },
         }}
       />
     </AuthProvider>

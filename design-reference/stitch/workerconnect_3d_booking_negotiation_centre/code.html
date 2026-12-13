@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORKERCONNECT — 3D BOOKING &amp; NEGOTIATION CENTRE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'neon-cyan': '#00F0FF',
+        'cyan-glow': '#38BDF8',
+        'violet-accent': '#7C3AED',
+        'violet-glow': '#A78BFA',
+        'metallic-silver': '#CBD5E1',
+        'navy-deep': '#050A18',
+        'charcoal': '#0C152B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#052E16',
+        'on-success-container': '#4ADE80',
+        'warning': '#EA580C',
+        'on-warning': '#212121',
+        'warning-container': '#431407',
+        'on-warning-container': '#FB923C',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0284C7',
+        'light-on-secondary': '#131313',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1326',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#38BDF8',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#050A18',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#00F0FF',
+        'dark-on-secondary': '#050A18',
+        'dark-secondary-container': '#0F294A',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#050A18',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#050A18',
+        'dark-surface-dim': '#030712',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070D1F',
+        'dark-surface-container-low': '#0C152B',
+        'dark-surface-container': '#111C38',
+        'dark-surface-container-high': '#18264A',
+        'dark-surface-container-highest': '#21325E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#050A18',
+        'dark-inverse-primary': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .text-3d { text-shadow: 0 2px 0 rgba(30, 58, 138, 0.7), 0 4px 0 rgba(3, 7, 18, 0.95), 0 12px 26px rgba(0, 240, 255, 0.25); }
+    .btn-3d-primary { border-top: 1px solid rgba(186, 230, 253, 0.65); box-shadow: 0 5px 0 #002682, 0 12px 26px -4px rgba(0, 240, 255, 0.4); transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .btn-3d-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #002682, 0 16px 32px -4px rgba(0, 240, 255, 0.55); }
+    .btn-3d-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #002682; }
+    .btn-3d-secondary { border-top: 1px solid rgba(203, 213, 225, 0.35); box-shadow: 0 4px 0 #070D1F, 0 8px 18px -4px rgba(0, 0, 0, 0.6); transition: transform 0.14s ease; }
+    .btn-3d-secondary:hover { transform: translateY(-2px); }
+    .btn-3d-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #070D1F; }
+    .panel-3d { box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(203, 213, 225, 0.18); transition: transform 0.25s ease, border-color 0.25s ease; }
+    .panel-3d:hover { transform: translateY(-3px); border-color: rgba(0, 240, 255, 0.45); }
+    .holo-grid { background-image: linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px); background-size: 32px 32px; }
+    .mini-map-stage { perspective: 900px; }
+    .mini-map-plane { transform-style: preserve-3d; transform: rotateX(50deg) rotateZ(-20deg); }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body antialiased selection:bg-neon-cyan selection:text-dark-on-primary">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 holo-grid opacity-40"></div>
+
+    <!-- Floating 3D Navigation -->
+    <header class="sticky top-3 z-50 mx-auto w-full max-w-7xl px-gutter-md sm:px-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md rounded-xl border border-neon-cyan/35 bg-dark-surface-container/85 px-gutter-md py-2.5 shadow-2xl backdrop-blur-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="grid h-10 w-10 place-items-center rounded-md border border-neon-cyan/60 bg-electric-blue text-dark-on-primary-container shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface text-3d" data-design-text-token="headline-sm">WorkerConnect</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-warning-container px-3 py-1 font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Negotiating Rate</span>
+          <button type="button" class="btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Back to Profile</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto w-full max-w-7xl flex-1 px-gutter-md py-gutter-xl sm:px-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + 3D Booking Status Timeline -->
+      <section class="panel-3d rounded-xl border border-neon-cyan/40 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">BOOKING #WC-9042 • VERIFIED ELECTRICIAN (NODE 01)</span>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-3d mt-1" data-design-text-token="display-md">
+              3D Booking &amp; Negotiation Centre
+            </h1>
+          </div>
+          <span class="rounded-md border border-neon-cyan/40 bg-dark-surface-container-lowest px-3 py-1.5 font-mono text-mono-md text-dark-on-surface" data-design-text-token="mono-md">Direct Cash / UPI</span>
+        </div>
+
+        <!-- Glowing 3D 6-Stage Progress System -->
+        <div aria-label="Booking status timeline" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <div class="rounded-lg border border-success/60 bg-success-container/40 p-gutter-sm text-center">
+            <span class="material-symbols-outlined text-on-success-container mb-1" aria-hidden="true">check_circle</span>
+            <span class="block font-label text-label-md text-on-success-container" data-design-text-token="label-md">1. Requested</span>
+          </div>
+          <div class="rounded-lg border border-neon-cyan bg-electric-blue/30 p-gutter-sm text-center shadow-lg">
+            <span class="material-symbols-outlined text-neon-cyan mb-1" aria-hidden="true">tune</span>
+            <span class="block font-label text-label-md text-neon-cyan" data-design-text-token="label-md">2. Negotiating</span>
+          </div>
+          <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-sm text-center opacity-75">
+            <span class="material-symbols-outlined text-dark-on-surface-variant mb-1" aria-hidden="true">handshake</span>
+            <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">3. Accepted</span>
+          </div>
+          <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-sm text-center opacity-75">
+            <span class="material-symbols-outlined text-dark-on-surface-variant mb-1" aria-hidden="true">event</span>
+            <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">4. Scheduled</span>
+          </div>
+          <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-sm text-center opacity-75">
+            <span class="material-symbols-outlined text-dark-on-surface-variant mb-1" aria-hidden="true">engineering</span>
+            <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">5. In Progress</span>
+          </div>
+          <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-sm text-center opacity-75">
+            <span class="material-symbols-outlined text-dark-on-surface-variant mb-1" aria-hidden="true">verified</span>
+            <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">6. Completed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Split: Left Booking Details + Right Price Negotiation & Confirmation -->
+      <section class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+
+        <!-- Left: Service Selection, Work Description, Images, Date/Time, Location Map -->
+        <div class="lg:col-span-7 panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-md text-dark-on-surface text-3d" data-design-text-token="headline-md">Job Specification &amp; Location</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Service Selection</span>
+              <select class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                <option>Switchboard &amp; MCB Replacement</option>
+                <option>Inverter &amp; Battery Installation</option>
+                <option>Full Circuit Fault Inspection</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Appointment Date &amp; Time</span>
+              <input type="text" value="Dec 08, 2026 • 14:30" class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Work Description</span>
+            <textarea rows="3" class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">Main 3-phase breaker trips when AC and water heater run together. Needs load check and relay swap.</textarea>
+          </label>
+
+          <!-- Upload Reference Images -->
+          <div>
+            <span class="block font-label text-label-md text-neon-cyan mb-1.5" data-design-text-token="label-md">Reference Images (Issue Photos)</span>
+            <div class="flex flex-wrap items-center gap-gutter-md rounded-lg border border-dashed border-neon-cyan/50 bg-dark-surface-container-lowest p-gutter-md">
+              <button type="button" class="btn-3d-secondary inline-flex items-center gap-gutter-xs rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 font-label text-label-md text-neon-cyan">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+                <span data-design-text-token="label-md">Upload Photo</span>
+              </button>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">breaker_panel_01.jpg attached (1.4 MB)</span>
+            </div>
+          </div>
+
+          <!-- Customer Location + 3D Mini-Map -->
+          <div>
+            <label class="flex flex-col gap-1.5 mb-gutter-sm">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Customer Location</span>
+              <input type="text" value="Sector 4, Block B • Live GPS Pin Locked" class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            </label>
+
+            <div class="mini-map-stage relative h-40 w-full overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface-dim">
+              <div class="mini-map-plane absolute inset-0 flex items-center justify-center">
+                <div class="relative h-36 w-80 rounded-lg border border-neon-cyan/45 bg-dark-surface-container-lowest holo-grid">
+                  <svg viewBox="0 0 320 144" class="absolute inset-0 h-full w-full" aria-hidden="true">
+                    <path d="M 40 110 L 140 110 L 140 50 L 270 50" fill="none" stroke="#00F0FF" stroke-width="3" stroke-dasharray="6 4"></path>
+                    <circle cx="40" cy="110" r="6" fill="#00F0FF"></circle>
+                    <circle cx="270" cy="50" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"></circle>
+                  </svg>
+                  <span class="absolute left-3 bottom-2 rounded-full bg-dark-surface-container px-2 py-0.5 font-label text-label-md text-neon-cyan border border-neon-cyan/40" data-design-text-token="label-md">Node 01 (1.2 km)</span>
+                  <span class="absolute right-3 top-2 rounded-full bg-electric-blue px-2 py-0.5 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Customer Pin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Price Negotiation & Booking Confirmation -->
+        <div class="lg:col-span-5 panel-3d flex flex-col justify-between rounded-xl border border-neon-cyan/45 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-dark-on-surface text-3d" data-design-text-token="headline-md">Price Negotiation</h2>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-md">
+                <span class="block font-label text-label-md text-dark-on-surface-variant mb-1" data-design-text-token="label-md">Your Offered Price</span>
+                <span class="block font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">₹650</span>
+              </div>
+              <div class="rounded-lg border border-neon-cyan/60 bg-electric-blue/20 p-gutter-md">
+                <span class="block font-label text-label-md text-neon-cyan mb-1" data-design-text-token="label-md">Worker Counter-Offer</span>
+                <span class="block font-mono text-headline-md text-neon-cyan tabular-nums" data-design-text-token="headline-md">₹700</span>
+              </div>
+            </div>
+
+            <!-- Price Negotiation History -->
+            <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-md">
+              <h3 class="font-title text-title-md text-dark-on-surface mb-gutter-sm" data-design-text-token="title-md">Negotiation History</h3>
+              <div class="flex flex-col gap-gutter-sm font-body text-body-sm">
+                <div class="flex items-center justify-between border-b border-dark-outline-variant pb-2">
+                  <span class="text-dark-on-surface-variant" data-design-text-token="body-sm">Client Ref #WC-8401 offered</span>
+                  <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₹650</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-neon-cyan" data-design-text-token="body-sm">Node 01 countered (incl. relay part)</span>
+                  <span class="font-mono text-mono-md text-neon-cyan tabular-nums" data-design-text-token="mono-md">₹700</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Propose New Offer Input -->
+            <div class="flex items-center gap-gutter-sm">
+              <input type="text" placeholder="Propose counter ₹..." aria-label="Counter price" class="flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              <button type="button" class="btn-3d-secondary rounded-md border border-neon-cyan/40 bg-dark-surface-container-high px-gutter-md py-2.5 font-label text-label-lg text-neon-cyan" data-design-text-token="label-lg">Send Offer</button>
+            </div>
+          </div>
+
+          <!-- Booking Confirmation Footer -->
+          <div class="border-t border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-body text-body-sm text-dark-on-surface-variant">
+              <span data-design-text-token="body-sm">Payment on completion</span>
+              <span class="text-on-success-container font-label text-label-md" data-design-text-token="label-md">Cash or Direct UPI</span>
+            </div>
+            <button type="button" class="btn-3d-primary w-full rounded-md bg-electric-blue py-3.5 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Accept ₹700 &amp; Confirm Booking</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORKERCONNECT — 3D ACCOUNT &amp; SECURITY CONTROL CENTRE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'neon-cyan': '#00F0FF',
+        'cyan-glow': '#38BDF8',
+        'violet-accent': '#7C3AED',
+        'violet-glow': '#A78BFA',
+        'metallic-silver': '#CBD5E1',
+        'navy-deep': '#050A18',
+        'charcoal': '#0C152B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#052E16',
+        'on-success-container': '#4ADE80',
+        'warning': '#EA580C',
+        'on-warning': '#212121',
+        'warning-container': '#431407',
+        'on-warning-container': '#FB923C',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0284C7',
+        'light-on-secondary': '#131313',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1326',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#38BDF8',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#050A18',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#00F0FF',
+        'dark-on-secondary': '#050A18',
+        'dark-secondary-container': '#0F294A',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#050A18',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#050A18',
+        'dark-surface-dim': '#030712',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070D1F',
+        'dark-surface-container-low': '#0C152B',
+        'dark-surface-container': '#111C38',
+        'dark-surface-container-high': '#18264A',
+        'dark-surface-container-highest': '#21325E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#050A18',
+        'dark-inverse-primary': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .text-3d { text-shadow: 0 2px 0 rgba(30, 58, 138, 0.72), 0 4px 0 rgba(3, 7, 18, 0.95), 0 12px 26px rgba(0, 240, 255, 0.25); }
+    .btn-3d-primary { border-top: 1px solid rgba(186, 230, 253, 0.7); box-shadow: 0 5px 0 #002682, 0 12px 26px -4px rgba(0, 240, 255, 0.4); transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .btn-3d-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #002682, 0 16px 32px -4px rgba(0, 240, 255, 0.55); }
+    .btn-3d-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #002682; }
+    .btn-3d-secondary { border-top: 1px solid rgba(203, 213, 225, 0.38); box-shadow: 0 4px 0 #070D1F, 0 8px 18px -4px rgba(0, 0, 0, 0.6); transition: transform 0.14s ease, border-color 0.14s ease; }
+    .btn-3d-secondary:hover { transform: translateY(-2px); border-color: rgba(0, 240, 255, 0.5); }
+    .btn-3d-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #070D1F; }
+    .btn-3d-danger { border-top: 1px solid rgba(254, 202, 202, 0.4); box-shadow: 0 4px 0 #450A0A, 0 8px 18px -4px rgba(220, 38, 38, 0.3); transition: transform 0.14s ease; }
+    .btn-3d-danger:hover { transform: translateY(-2px); }
+    .btn-3d-danger:active { transform: translateY(3px); box-shadow: 0 1px 0 #450A0A; }
+    .panel-3d { box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(203, 213, 225, 0.2); transition: border-color 0.25s ease; }
+    .panel-3d:hover { border-color: rgba(0, 240, 255, 0.45); }
+    .input-3d { box-shadow: inset 0 2px 6px rgba(3, 7, 18, 0.85), 0 1px 0 rgba(56, 189, 248, 0.18); }
+    .holo-grid { background-image: linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px); background-size: 32px 32px; }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+    .orbit-spin { transform-origin: 56px 56px; animation: orbitSpin 16s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body antialiased selection:bg-neon-cyan selection:text-dark-on-primary">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 holo-grid opacity-45"></div>
+
+    <!-- Floating 3D Navigation -->
+    <header class="sticky top-3 z-50 mx-auto w-full max-w-7xl px-gutter-md sm:px-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-neon-cyan/35 bg-dark-surface-container/85 px-gutter-md py-2.5 shadow-2xl backdrop-blur-xl">
+        <a href="#account-overview" class="flex items-center gap-gutter-sm shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+          <span class="grid h-10 w-10 place-items-center rounded-md border border-neon-cyan/60 bg-electric-blue text-dark-on-primary-container shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface text-3d" data-design-text-token="headline-sm">WorkerConnect</span>
+        </a>
+
+        <nav aria-label="Account Control Navigation" class="hidden lg:flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface-container-lowest/85 px-gutter-sm py-1.5">
+          <a href="#account-overview" class="rounded-full bg-electric-blue px-3.5 py-1 font-label text-label-md text-dark-on-primary-container shadow-md" data-design-text-token="label-md">Overview</a>
+          <a href="#personal-info" class="rounded-full px-3.5 py-1 font-label text-label-md text-dark-on-surface-variant hover:text-neon-cyan" data-design-text-token="label-md">Profile Info</a>
+          <a href="#security-centre" class="rounded-full px-3.5 py-1 font-label text-label-md text-dark-on-surface-variant hover:text-neon-cyan" data-design-text-token="label-md">Security</a>
+          <a href="#preferences" class="rounded-full px-3.5 py-1 font-label text-label-md text-dark-on-surface-variant hover:text-neon-cyan" data-design-text-token="label-md">Preferences</a>
+          <a href="#account-actions" class="rounded-full px-3.5 py-1 font-label text-label-md text-dark-on-surface-variant hover:text-neon-cyan" data-design-text-token="label-md">Account</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" class="btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-3 sm:px-gutter-md py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Back</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto w-full max-w-7xl flex-1 px-gutter-md py-gutter-xl sm:px-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- 1. 3D ACCOUNT OVERVIEW -->
+      <section id="account-overview" class="panel-3d rounded-2xl border border-neon-cyan/45 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+        <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 flex flex-col sm:flex-row items-center gap-gutter-lg">
+            <!-- Abstract 3D Avatar -->
+            <div class="relative grid h-32 w-32 shrink-0 place-items-center rounded-2xl border border-neon-cyan/50 bg-dark-surface-container-lowest shadow-2xl">
+              <svg viewBox="0 0 112 112" class="h-28 w-28" aria-hidden="true">
+                <g class="orbit-spin">
+                  <circle cx="56" cy="56" r="46" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 6"></circle>
+                  <circle cx="56" cy="10" r="3.5" fill="#00F0FF"></circle>
+                </g>
+                <polygon points="56,22 82,38 82,74 56,90 30,74 30,38" fill="#18264A" stroke="#00F0FF" stroke-width="2"></polygon>
+                <polygon points="56,34 72,44 72,68 56,78 40,68 40,44" fill="#2563EB" stroke="#BAE6FD" stroke-width="1.5"></polygon>
+              </svg>
+              <span class="absolute -bottom-2.5 rounded-full border border-success bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Verified</span>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs mb-gutter-xs">
+                <span class="rounded-full bg-dark-secondary-container px-3 py-0.5 font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">ACCOUNT REF #WC-8401</span>
+                <span class="rounded-full border border-violet-glow/45 bg-violet-accent/20 px-2.5 py-0.5 font-label text-label-md text-violet-glow" data-design-text-token="label-md">Customer Account</span>
+              </div>
+              <h1 class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-3d mb-1" data-design-text-token="display-md">Account &amp; Security Centre</h1>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Created Jan 14, 2025 • Activity Status: Active &amp; Verified</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+            <div class="rounded-xl border border-success/40 bg-success-container/25 p-gutter-md">
+              <span class="block font-label text-label-md text-on-success-container mb-1" data-design-text-token="label-md">Verification</span>
+              <span class="block font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Email &amp; ID Verified</span>
+            </div>
+            <div class="rounded-xl border border-neon-cyan/40 bg-dark-surface-container-lowest p-gutter-md">
+              <span class="block font-label text-label-md text-neon-cyan mb-1" data-design-text-token="label-md">Account Status</span>
+              <span class="block font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Active • Online</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PERSONAL INFORMATION & 3. SECURITY CONTROL CENTRE -->
+      <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+        <!-- Personal Information -->
+        <section id="personal-info" class="lg:col-span-6 panel-3d rounded-2xl border border-dark-outline-variant bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface mb-gutter-md" data-design-text-token="headline-sm">Personal Information</h2>
+          <form class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Display Label</span>
+                <input type="text" value="Client Unit #8401" class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Phone Number</span>
+                <input type="tel" value="+91 98XXX XXXXX" class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2.5 font-mono text-mono-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Email Address</span>
+              <input type="email" value="client.ref@domain.com" class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Service Address</span>
+              <input type="text" value="Sector 4, Block B, Central Zone" class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Profile Information</span>
+              <textarea rows="2" class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2 font-body text-body-sm text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">Residential &amp; commercial facility booking profile with Direct UPI settlement.</textarea>
+            </label>
+          </form>
+        </section>
+
+        <!-- Security Control Centre -->
+        <section id="security-centre" class="lg:col-span-6 panel-3d rounded-2xl border border-neon-cyan/40 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Security Control Centre</h2>
+            <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container" data-design-text-token="label-md">2FA Enabled</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm mb-gutter-md">
+            <div class="flex items-center justify-between rounded-xl border border-neon-cyan/40 bg-dark-surface-container-lowest p-gutter-sm">
+              <div>
+                <span class="block font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Passkey Management</span>
+                <span class="block font-mono text-label-md text-neon-cyan">Hardware Key #PK-01 Active</span>
+              </div>
+              <button type="button" class="btn-3d-secondary rounded-md border border-neon-cyan/45 bg-dark-surface-container-high px-3 py-1.5 font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Manage</button>
+            </div>
+
+            <div class="flex items-center justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-sm">
+              <div>
+                <span class="block font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Password Credentials</span>
+                <span class="block font-body text-body-sm text-dark-on-surface-variant">Last updated 18 days ago</span>
+              </div>
+              <button type="button" class="btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Change</button>
+            </div>
+
+            <div class="flex items-center justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-sm">
+              <div>
+                <span class="block font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Two-Factor Authentication</span>
+                <span class="block font-body text-body-sm text-dark-on-surface-variant">Passkey + Email Verification</span>
+              </div>
+              <button type="button" aria-pressed="true" class="holo-switch rounded-full border border-neon-cyan bg-electric-blue px-3 py-1 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">ON</button>
+            </div>
+          </div>
+
+          <h3 class="font-title text-title-md text-dark-on-surface mb-gutter-xs" data-design-text-token="title-md">Active Sessions &amp; Login Activity</h3>
+          <div class="flex flex-col gap-gutter-xs font-mono text-label-md text-dark-on-surface-variant">
+            <div class="flex items-center justify-between rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2">
+              <span class="text-dark-on-surface">Desktop #01 • Sector 4</span>
+              <span class="text-on-success-container">Active Now</span>
+            </div>
+            <div class="flex items-center justify-between rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2">
+              <span>Mobile #02 • Passkey Auth</span>
+              <span>Yesterday, 19:45</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. PREFERENCES & 5. ACCOUNT MANAGEMENT -->
+      <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+        <!-- Preferences -->
+        <section id="preferences" class="lg:col-span-7 panel-3d rounded-2xl border border-dark-outline-variant bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface mb-gutter-md" data-design-text-token="headline-sm">System Preferences &amp; Privacy</h2>
+          <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 mb-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Theme Mode</span>
+              <select class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                <option>Dark Holographic 3D</option>
+                <option>High-Contrast Midnight</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Language</span>
+              <select class="input-3d w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-2.5 font-body text-body-sm text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                <option>English (IN)</option>
+                <option>English (US)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5">
+              <span class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Push &amp; Dispatch Notifications</span>
+              <button type="button" aria-pressed="true" class="holo-switch rounded-full border border-neon-cyan bg-electric-blue px-3 py-0.5 font-label text-label-md text-dark-on-primary-container">ON</button>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5">
+              <span class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Live GPS Location Sharing (Active Bookings Only)</span>
+              <button type="button" aria-pressed="true" class="holo-switch rounded-full border border-neon-cyan bg-electric-blue px-3 py-0.5 font-label text-label-md text-dark-on-primary-container">ON</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Management -->
+        <section id="account-actions" class="lg:col-span-5 panel-3d flex flex-col justify-between rounded-2xl border border-dark-outline-variant bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <div>
+            <h2 class="font-headline text-headline-sm text-dark-on-surface mb-gutter-sm" data-design-text-token="headline-sm">Account Management</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-lg" data-design-text-token="body-sm">Save your updated profile and security preferences, sign out of this session, or permanently remove your account.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" class="btn-3d-primary w-full rounded-md bg-electric-blue py-2.5 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Save Changes</button>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high py-2.5 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Cancel</button>
+              <button type="button" class="btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high py-2.5 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Sign Out</button>
+            </div>
+            <button id="delete-btn" type="button" class="btn-3d-danger w-full rounded-md border border-dark-error/60 bg-dark-error-container/35 py-2.5 font-label text-label-lg text-dark-error" data-design-text-token="label-lg">Delete Account</button>
+            <div id="delete-confirm" class="hidden rounded-xl border border-dark-error bg-dark-error-container/40 p-gutter-sm text-center">
+              <p class="font-body text-body-sm text-dark-on-error-container mb-2">Confirm permanent account deletion?</p>
+              <button type="button" class="btn-3d-danger rounded-md bg-dark-error px-3 py-1 font-label text-label-md text-dark-on-error">Confirm Delete</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.holo-switch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        const isOn = sw.getAttribute('aria-pressed') === 'true';
+        sw.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+        sw.textContent = isOn ? 'OFF' : 'ON';
+        sw.classList.toggle('bg-electric-blue', !isOn);
+        sw.classList.toggle('border-neon-cyan', !isOn);
+        sw.classList.toggle('text-dark-on-primary-container', !isOn);
+        sw.classList.toggle('bg-dark-surface-container-high', isOn);
+        sw.classList.toggle('border-dark-outline-variant', isOn);
+        sw.classList.toggle('text-dark-on-surface-variant', isOn);
+      });
+    });
+
+    document.getElementById('delete-btn')?.addEventListener('click', () => {
+      document.getElementById('delete-confirm')?.classList.toggle('hidden');
+    });
+  </script>
+
+
+</body></html>

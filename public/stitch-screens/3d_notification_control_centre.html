@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORKERCONNECT — 3D NOTIFICATION CONTROL CENTRE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'neon-cyan': '#00F0FF',
+        'cyan-glow': '#38BDF8',
+        'violet-accent': '#7C3AED',
+        'violet-glow': '#A78BFA',
+        'metallic-silver': '#CBD5E1',
+        'navy-deep': '#050A18',
+        'charcoal': '#0C152B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#052E16',
+        'on-success-container': '#4ADE80',
+        'warning': '#EA580C',
+        'on-warning': '#212121',
+        'warning-container': '#431407',
+        'on-warning-container': '#FB923C',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0284C7',
+        'light-on-secondary': '#131313',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1326',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#38BDF8',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#050A18',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#00F0FF',
+        'dark-on-secondary': '#050A18',
+        'dark-secondary-container': '#0F294A',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#050A18',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#050A18',
+        'dark-surface-dim': '#030712',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070D1F',
+        'dark-surface-container-low': '#0C152B',
+        'dark-surface-container': '#111C38',
+        'dark-surface-container-high': '#18264A',
+        'dark-surface-container-highest': '#21325E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#050A18',
+        'dark-inverse-primary': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .text-3d { text-shadow: 0 2px 0 rgba(30, 58, 138, 0.72), 0 4px 0 rgba(3, 7, 18, 0.95), 0 12px 26px rgba(0, 240, 255, 0.25); }
+    .stat-3d { text-shadow: 0 1px 0 rgba(0, 240, 255, 0.65), 0 3px 0 rgba(29, 78, 216, 0.85), 0 6px 0 rgba(3, 7, 18, 0.95); }
+    .btn-3d-primary { border-top: 1px solid rgba(186, 230, 253, 0.7); box-shadow: 0 5px 0 #002682, 0 12px 26px -4px rgba(0, 240, 255, 0.4); transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .btn-3d-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #002682, 0 16px 32px -4px rgba(0, 240, 255, 0.55); }
+    .btn-3d-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #002682; }
+    .btn-3d-secondary { border-top: 1px solid rgba(203, 213, 225, 0.38); box-shadow: 0 4px 0 #070D1F, 0 8px 18px -4px rgba(0, 0, 0, 0.6); transition: transform 0.14s ease, border-color 0.14s ease; }
+    .btn-3d-secondary:hover { transform: translateY(-2px); border-color: rgba(0, 240, 255, 0.5); }
+    .btn-3d-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #070D1F; }
+    .panel-3d { box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(203, 213, 225, 0.2); transition: transform 0.25s ease, border-color 0.25s ease; }
+    .panel-3d:hover { transform: translateY(-3px); border-color: rgba(0, 240, 255, 0.48); }
+    .holo-grid { background-image: linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px); background-size: 32px 32px; }
+    @keyframes particleDrift { 0%, 100% { transform: translateY(0px); opacity: 0.25; } 50% { transform: translateY(-18px); opacity: 0.75; } }
+    .particle { animation: particleDrift 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .particle { animation: none; } .panel-3d:hover { transform: none; } }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body antialiased selection:bg-neon-cyan selection:text-dark-on-primary">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 holo-grid opacity-45"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+      <span class="particle absolute left-[14%] top-[18%] h-1.5 w-1.5 rounded-full bg-neon-cyan"></span>
+      <span class="particle absolute left-[52%] top-[12%] h-2 w-2 rounded-full bg-electric-blue" style="animation-delay: -2s;"></span>
+      <span class="particle absolute left-[84%] top-[42%] h-1.5 w-1.5 rounded-full bg-violet-glow" style="animation-delay: -3.5s;"></span>
+    </div>
+
+    <!-- Floating 3D Navigation -->
+    <header class="sticky top-3 z-50 mx-auto w-full max-w-7xl px-gutter-md sm:px-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-neon-cyan/35 bg-dark-surface-container/85 px-gutter-md py-2.5 shadow-2xl backdrop-blur-xl">
+        <a href="#notifications-top" class="flex items-center gap-gutter-sm shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+          <span class="grid h-10 w-10 place-items-center rounded-md border border-neon-cyan/60 bg-electric-blue text-dark-on-primary-container shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface text-3d" data-design-text-token="headline-sm">WorkerConnect</span>
+        </a>
+
+        <nav aria-label="Notification Navigation" class="hidden md:flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface-container-lowest/85 px-gutter-sm py-1.5">
+          <a href="#today" class="rounded-full bg-electric-blue px-3.5 py-1 font-label text-label-md text-dark-on-primary-container shadow-md" data-design-text-token="label-md">Today</a>
+          <a href="#yesterday" class="rounded-full px-3.5 py-1 font-label text-label-md text-dark-on-surface-variant hover:text-neon-cyan" data-design-text-token="label-md">Yesterday</a>
+          <a href="#earlier" class="rounded-full px-3.5 py-1 font-label text-label-md text-dark-on-surface-variant hover:text-neon-cyan" data-design-text-token="label-md">Earlier</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="mark-all-btn" type="button" class="btn-3d-primary rounded-md bg-electric-blue px-3 sm:px-gutter-md py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Mark All Read</button>
+          <button id="clear-read-btn" type="button" class="btn-3d-secondary hidden sm:inline-flex rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Clear Read</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="notifications-top" class="relative z-10 mx-auto w-full max-w-7xl flex-1 px-gutter-md py-gutter-xl sm:px-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Header + Priority Alert + Unread Counter -->
+      <section class="panel-3d rounded-xl border border-neon-cyan/40 bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+        <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block font-mono text-mono-md text-neon-cyan mb-1" data-design-text-token="mono-md">TELEMETRY &amp; ALERT STREAM</span>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-3d mb-gutter-xs" data-design-text-token="display-md">3D Notification Control Centre</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Real-time dispatch alerts, price negotiations, arrival beacons, and payment confirmations.</p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+            <div class="rounded-xl border border-neon-cyan/45 bg-dark-surface-container-lowest p-gutter-md">
+              <span class="block font-label text-label-md text-neon-cyan mb-1" data-design-text-token="label-md">Unread Alerts</span>
+              <span id="unread-count" class="block font-display text-headline-md text-neon-cyan stat-3d tabular-nums" data-design-text-token="headline-md">04</span>
+            </div>
+            <div class="rounded-xl border border-warning/45 bg-warning-container/25 p-gutter-md">
+              <span class="block font-label text-label-md text-on-warning-container mb-1" data-design-text-token="label-md">Priority Live</span>
+              <span class="block font-display text-headline-md text-on-warning-container stat-3d tabular-nums" data-design-text-token="headline-md">01</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D Category Filter Bar -->
+      <section aria-label="Notification Categories" class="flex flex-wrap gap-gutter-xs">
+        <button type="button" data-cat="all" class="cat-btn btn-3d-primary rounded-md bg-electric-blue px-3 py-1.5 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">All Alerts</button>
+        <button type="button" data-cat="arrival" class="cat-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Worker Arrival</button>
+        <button type="button" data-cat="request" class="cat-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Booking Requests</button>
+        <button type="button" data-cat="negotiation" class="cat-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Negotiations</button>
+        <button type="button" data-cat="message" class="cat-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Messages</button>
+        <button type="button" data-cat="payment" class="cat-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Payments</button>
+      </section>
+
+      <!-- TODAY TIMELINE -->
+      <section id="today" class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d" data-design-text-token="headline-lg">Today</h2>
+
+        <!-- Priority: Worker Arrival -->
+        <article data-cat="arrival" class="notif-card panel-3d flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-neon-cyan/60 bg-dark-surface-container/90 p-gutter-md backdrop-blur-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-neon-cyan/60 bg-electric-blue/25 text-neon-cyan">
+              <span class="material-symbols-outlined" aria-hidden="true">near_me</span>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs mb-1">
+                <span class="rounded-full bg-warning-container px-2.5 py-0.5 font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Priority • Worker Arrival</span>
+                <span class="font-mono text-label-md text-dark-on-surface-variant">2 min ago</span>
+              </div>
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Node 01 (Verified Electrician) is 0.4 km away</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Booking #WC-9042 • Have Start Code WC-4829 ready for arrival check-in.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" class="mark-read-btn btn-3d-primary rounded-md bg-electric-blue px-3 py-1.5 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Mark Read</button>
+          </div>
+        </article>
+
+        <!-- New Message -->
+        <article data-cat="message" class="notif-card panel-3d flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-neon-cyan/40 bg-dark-surface-container/90 p-gutter-md backdrop-blur-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-neon-cyan/50 bg-dark-surface-container-lowest text-neon-cyan">
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs mb-1">
+                <span class="rounded-full bg-dark-secondary-container px-2.5 py-0.5 font-label text-label-md text-neon-cyan" data-design-text-token="label-md">New Message</span>
+                <span class="font-mono text-label-md text-dark-on-surface-variant">14 min ago</span>
+              </div>
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Node 01 sent a dispatch update in #WC-9042</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">&#34;Entering Sector 4 main gate now. ETA 5 minutes.&#34;</p>
+            </div>
+          </div>
+          <button type="button" class="mark-read-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Mark Read</button>
+        </article>
+
+        <!-- Price Negotiation -->
+        <article data-cat="negotiation" class="notif-card panel-3d flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-warning/45 bg-dark-surface-container/90 p-gutter-md backdrop-blur-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-warning/50 bg-warning-container/30 text-on-warning-container">
+              <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs mb-1">
+                <span class="rounded-full bg-warning-container px-2.5 py-0.5 font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Price Negotiation</span>
+                <span class="font-mono text-label-md text-dark-on-surface-variant">38 min ago</span>
+              </div>
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Node 02 (Verified Plumber) proposed ₹700 counter-offer</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Booking #WC-9051 • Includes pressure valve seal replacement.</p>
+            </div>
+          </div>
+          <button type="button" class="mark-read-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Mark Read</button>
+        </article>
+
+        <!-- New Booking Request -->
+        <article data-cat="request" class="notif-card panel-3d flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-violet-glow/45 bg-dark-surface-container/90 p-gutter-md backdrop-blur-xl">
+          <div class="flex items-start gap-gutter-md">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-violet-glow/50 bg-violet-accent/20 text-violet-glow">
+              <span class="material-symbols-outlined" aria-hidden="true">assignment_add</span>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-xs mb-1">
+                <span class="rounded-full bg-dark-secondary-container px-2.5 py-0.5 font-label text-label-md text-violet-glow" data-design-text-token="label-md">Booking Request</span>
+                <span class="font-mono text-label-md text-dark-on-surface-variant">1 hr ago</span>
+              </div>
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Client Ref #WC-7930 requested Inverter Setup (₹1,200)</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">North Ridge • 2.6 km away • Scheduled Today, 17:00.</p>
+            </div>
+          </div>
+          <button type="button" class="mark-read-btn btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-3 py-1.5 font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Mark Read</button>
+        </article>
+      </section>
+
+      <!-- YESTERDAY TIMELINE -->
+      <section id="yesterday" class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d" data-design-text-token="headline-lg">Yesterday</h2>
+
+        <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+          <article data-cat="request" class="notif-card panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-md backdrop-blur-xl">
+            <div class="flex items-center justify-between mb-1">
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Booking Accepted</span>
+              <span class="font-mono text-label-md text-dark-on-surface-variant">Yesterday • 18:20</span>
+            </div>
+            <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Node 04 (Master Carpenter) confirmed #WC-9039</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Appointment reminder set for Dec 09 at 10:00.</p>
+          </article>
+
+          <article data-cat="arrival" class="notif-card panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-md backdrop-blur-xl">
+            <div class="flex items-center justify-between mb-1">
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Job Completion</span>
+              <span class="font-mono text-label-md text-dark-on-surface-variant">Yesterday • 15:10</span>
+            </div>
+            <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Technician 03 completed #WC-8890</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">End Code WC-6192 verified and completion photo uploaded.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EARLIER TIMELINE -->
+      <section id="earlier" class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d" data-design-text-token="headline-lg">Earlier</h2>
+
+        <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
+          <article data-cat="payment" class="notif-card panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-md backdrop-blur-xl">
+            <div class="flex items-center justify-between mb-1">
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Payment Acknowledgement</span>
+              <span class="font-mono text-label-md text-dark-on-surface-variant">Dec 06</span>
+            </div>
+            <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Direct UPI ₹700 confirmed for #WC-8810</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Zero platform markup • Receipt archived in ledger.</p>
+          </article>
+
+          <article data-cat="payment" class="notif-card panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-md backdrop-blur-xl">
+            <div class="flex items-center justify-between mb-1">
+              <span class="rounded-full bg-dark-secondary-container px-2.5 py-0.5 font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Customer Review</span>
+              <span class="font-mono text-label-md text-dark-on-surface-variant">Dec 05</span>
+            </div>
+            <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Client Ref #WC-8120 posted a 5.0 ★ review</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">&#34;Diagnosed 3-phase MCB fault quickly. Smooth settlement.&#34;</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const cards = document.querySelectorAll('.notif-card');
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catButtons.forEach((b) => {
+          b.classList.remove('btn-3d-primary', 'bg-electric-blue', 'text-dark-on-primary-container');
+          b.classList.add('btn-3d-secondary', 'border', 'border-dark-outline-variant', 'bg-dark-surface-container', 'text-dark-on-surface');
+        });
+        btn.classList.add('btn-3d-primary', 'bg-electric-blue', 'text-dark-on-primary-container');
+        btn.classList.remove('btn-3d-secondary', 'border', 'border-dark-outline-variant', 'bg-dark-surface-container', 'text-dark-on-surface');
+        const cat = btn.dataset.cat;
+        cards.forEach((c) => {
+          c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    const unreadEl = document.getElementById('unread-count');
+    document.querySelectorAll('.mark-read-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Read';
+        btn.disabled = true;
+        const curr = parseInt(unreadEl.textContent, 10) || 0;
+        if (curr > 0) unreadEl.textContent = String(curr - 1).padStart(2, '0');
+      });
+    });
+
+    document.getElementById('mark-all-btn')?.addEventListener('click', () => {
+      document.querySelectorAll('.mark-read-btn').forEach((b) => { b.textContent = 'Read'; b.disabled = true; });
+      unreadEl.textContent = '00';
+    });
+  </script>
+
+
+</body></html>

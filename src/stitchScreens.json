@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "ultimate_3d_admin_command_centre",
+    "title": "Ultimate 3D Admin Command Centre",
+    "file": "ultimate_3d_admin_command_centre.html"
+  },
+  {
+    "slug": "password_recovery",
+    "title": "Password Recovery",
+    "file": "password_recovery.html"
+  },
+  {
+    "slug": "email_verification",
+    "title": "Email Verification",
+    "file": "email_verification.html"
+  },
+  {
+    "slug": "3d_account_security_control_centre",
+    "title": "3D Account Security Control Centre",
+    "file": "3d_account_security_control_centre.html"
+  },
+  {
+    "slug": "customer_registration",
+    "title": "Customer Registration",
+    "file": "customer_registration.html"
+  },
+  {
+    "slug": "worker_registration",
+    "title": "Worker Registration",
+    "file": "worker_registration.html"
+  },
+  {
+    "slug": "holographic_messaging_centre",
+    "title": "Holographic Messaging Centre",
+    "file": "holographic_messaging_centre.html"
+  },
+  {
+    "slug": "3d_notification_control_centre",
+    "title": "3D Notification Control Centre",
+    "file": "3d_notification_control_centre.html"
+  },
+  {
+    "slug": "customer_login",
+    "title": "Customer Login",
+    "file": "customer_login.html"
+  },
+  {
+    "slug": "worker_login",
+    "title": "Worker Login",
+    "file": "worker_login.html"
+  },
+  {
+    "slug": "passkey_authentication",
+    "title": "Passkey Authentication",
+    "file": "passkey_authentication.html"
+  },
+  {
+    "slug": "account_security_settings",
+    "title": "Account Security Settings",
+    "file": "account_security_settings.html"
+  },
+  {
+    "slug": "3d_professional_profile",
+    "title": "3D Professional Profile",
+    "file": "3d_professional_profile.html"
+  },
+  {
+    "slug": "3d_booking_negotiation_centre",
+    "title": "3D Booking Negotiation Centre",
+    "file": "3d_booking_negotiation_centre.html"
+  },
+  {
+    "slug": "worker_dashboard",
+    "title": "Worker Dashboard",
+    "file": "worker_dashboard.html"
+  },
+  {
+    "slug": "worker_command_centre",
+    "title": "Worker Command Centre",
+    "file": "worker_command_centre.html"
+  },
+  {
+    "slug": "worker_marketplace",
+    "title": "Worker Marketplace",
+    "file": "worker_marketplace.html"
+  },
+  {
+    "slug": "landing_page",
+    "title": "Landing Page",
+    "file": "landing_page.html"
+  },
+  {
+    "slug": "customer_dashboard",
+    "title": "Customer Dashboard",
+    "file": "customer_dashboard.html"
+  }
+]
