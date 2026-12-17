@@ -130,3 +130,33 @@ export function FloatingField({ items = FIELD, className = "" }) {
     </div>
   );
 }
+
+const WHEEL_TRADES = ["Electrician", "Plumber", "Carpenter", "Painter", "AC Technician", "Cleaner", "Welder", "Locksmith", "Mason", "Gardener"];
+
+/** A 3D wheel of job icons turning around a glass cube. Pauses on hover. */
+export function TradeWheel({ trades }) {
+  const items = WHEEL_TRADES.map((id) => trades.find((t) => t.id === id)).filter(Boolean);
+  return (
+    <div className="ob-wheel" role="img" aria-label={`A turning wheel of jobs: ${items.map((t) => t.id).join(", ")}`}>
+      <div className="ob-wheel-floor" aria-hidden="true" />
+      <div className="ob-wheel-tilt" aria-hidden="true">
+        <span className="ob-wheel-rim" />
+        <div className="ob-wheel-hub">
+          <span className="ob-ring ob-ring-a" />
+          <span className="ob-ring ob-ring-b" />
+          <GlassCube size={96} duration={12} tone="violet" />
+        </div>
+        <div className="ob-wheel-spin">
+          {items.map((t, i) => (
+            <div key={t.id} className="ob-wheel-item" style={{ "--a": `${(360 / items.length) * i}deg` }}>
+              <div className="ob-wheel-tile" style={{ "--trade-color": t.color, "--trade-on": t.onColor }}>
+                <span className="ob-wheel-icon"><t.icon /></span>
+                <span className="ob-wheel-label">{t.id}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
