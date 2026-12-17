@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 import { PLATFORM_COMMISSION_RATE } from "../utils/fees";
 import Reveal from "../components/Reveal";
 import Tilt from "../components/Tilt";
-import StitchCityMap from "../components/StitchCityMap";
+import LocationNetworkMap from "../components/LocationNetworkMap";
 import { TradeOrbit } from "../components/Objects3D";
 import { GlassCube, Pyramid, Torus, Coin, Sphere, Pillar, FloatingField } from "../components/Obsidian3D";
 import Stars from "../components/StarRating";
@@ -106,7 +106,7 @@ function Home() {
           </div>
 
           <div className="rise lg:col-span-7" style={{ "--d": "200ms" }}>
-            <StitchCityMap />
+            <LocationNetworkMap />
           </div>
         </section>
         </div>

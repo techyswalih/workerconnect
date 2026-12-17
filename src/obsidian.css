@@ -307,3 +307,6 @@ body {
   .ob-wheel-tilt { scale: .5; }
 }
 @media (prefers-reduced-motion: reduce) { .ob-wheel-spin, .ob-wheel-tile, .td-car, .td-home { animation: none !important; } .td-car { offset-distance: 60%; } }
+
+/* Keep the centre cube of the job wheel solid while the wheel turns. */
+.ring3d .scene { transform-style: preserve-3d; }
