@@ -10,11 +10,10 @@ import { logoutUser } from "../services/auth";
 import { SECTORS, tradesIn } from "../utils/professions";
 
 export default function Navbar() {
-  const { user, profile, role } = useAuth();
+  const { user, role } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [jobsOpen, setJobsOpen] = useState(false);
-  const [overflowOpen, setOverflowOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,7 +29,6 @@ export default function Navbar() {
 
   const dashboard =
     role === "admin" ? "/admin" : role === "worker" ? "/worker-dashboard" : "/customer-dashboard";
-  const firstName = (profile?.name || user?.email || "").split(/[ @]/)[0];
 
   const handleLogout = async () => {
     try {
@@ -42,10 +40,10 @@ export default function Navbar() {
     }
   };
 
-  const close = () => { setOpen(false); setJobsOpen(false); setOverflowOpen(false); };
+  const close = () => { setOpen(false); setJobsOpen(false); };
   const linkClass = (mobile) => mobile
-    ? "btn btn-soft w-full justify-start"
-    : "rounded-full px-3.5 py-1.5 text-sm font-semibold text-on-surface-variant transition-colors hover:text-neon-cyan aria-[current=page]:bg-electric-blue aria-[current=page]:text-white aria-[current=page]:shadow-md";
+    ? "flex min-h-11 w-full items-center rounded-xl border border-white/15 bg-white/[.045] px-4 py-3 text-left text-sm font-semibold !text-white shadow-sm transition hover:border-white/45 hover:bg-white/10"
+    : "rounded-full px-3.5 py-1.5 text-sm font-semibold !text-white/80 transition-colors hover:!text-white aria-[current=page]:bg-white aria-[current=page]:!text-black";
 
   const jobsMenu = (mobile = false) => (
     <div className={mobile ? "w-full" : "relative"}>
@@ -54,15 +52,15 @@ export default function Navbar() {
         onClick={() => setJobsOpen((value) => !value)}
         aria-expanded={jobsOpen}
         aria-haspopup="true"
-        className={`${mobile ? "btn btn-soft w-full justify-between" : "rounded-full px-3.5 py-1.5 text-sm font-semibold text-on-surface-variant transition-colors hover:text-neon-cyan"} inline-flex items-center gap-2`}
+        className={`${mobile ? "flex min-h-11 w-full items-center justify-between rounded-xl border border-white/20 bg-white/[.06] px-4 py-3 text-white" : "rounded-full border border-white/15 px-3.5 py-1.5 text-sm font-semibold text-white/85 transition hover:border-white/50 hover:text-white"} inline-flex items-center gap-2`}
       >
         Jobs <FaChevronDown className={`text-xs transition-transform ${jobsOpen ? "rotate-180" : ""}`} />
       </button>
       {jobsOpen && (
         <div
           className={mobile
-            ? "sheet-in mt-2 max-h-[65vh] space-y-4 overflow-y-auto rounded-xl border border-neon-cyan/30 bg-surface-lowest p-3"
-            : "sheet-in absolute right-0 top-full z-50 mt-3 w-[min(780px,calc(100vw-2rem))] max-h-[72vh] overflow-y-auto rounded-2xl border border-neon-cyan/35 bg-[#080e1d]/[.98] p-5 shadow-[0_24px_70px_-18px_rgba(0,240,255,.28)] backdrop-blur-2xl"}
+            ? "sheet-in mt-2 max-h-[65vh] space-y-4 overflow-y-auto rounded-xl border border-white/20 bg-[#080808] p-3 text-white shadow-2xl"
+            : "sheet-in absolute right-0 top-full z-50 mt-3 w-[min(780px,calc(100vw-2rem))] max-h-[72vh] overflow-y-auto rounded-2xl border border-white/20 bg-[#080808] p-5 text-white shadow-2xl backdrop-blur-2xl"}
           role="menu"
           aria-label="Job categories"
         >
@@ -70,15 +68,15 @@ export default function Navbar() {
             const SectorIcon = sector.icon;
             return (
               <section key={sector.id} className="mb-4 last:mb-0">
-                <div className="mb-2 flex items-center justify-between gap-3 border-b border-outline-variant pb-2">
+                <div className="mb-2 flex items-center justify-between gap-3 border-b border-white/15 pb-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-neon-cyan/25 bg-surface text-neon-cyan"><SectorIcon /></span>
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/20 bg-white/10 text-white"><SectorIcon /></span>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-extrabold text-on-surface">{sector.label}</h3>
-                      <p className="hidden text-xs text-on-surface-variant sm:block">{sector.blurb}</p>
+                      <h3 className="text-sm font-extrabold text-white">{sector.label}</h3>
+                      <p className="hidden text-xs text-white/60 sm:block">{sector.blurb}</p>
                     </div>
                   </div>
-                  <Link to="/workers" onClick={close} className="shrink-0 text-xs font-bold text-neon-cyan underline">View all</Link>
+                  <Link to="/workers" onClick={close} className="shrink-0 text-xs font-bold text-white underline underline-offset-4 hover:text-white/70">View all</Link>
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {tradesIn(sector.id).map((trade) => {
@@ -89,12 +87,12 @@ export default function Navbar() {
                         role="menuitem"
                         to={`/workers?q=${encodeURIComponent(trade.id)}`}
                         onClick={close}
-                        className="group flex min-w-0 items-center gap-3 rounded-xl border border-outline-variant bg-surface/75 p-2.5 transition hover:border-neon-cyan/60 hover:bg-surface"
+                        className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/15 bg-white/[.035] p-2.5 text-white transition hover:border-white/50 hover:bg-white/10"
                       >
                         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-base" style={{ background: trade.color, color: trade.onColor }}><TradeIcon /></span>
                         <span className="min-w-0">
-                          <span className="block truncate text-sm font-bold text-on-surface group-hover:text-neon-cyan">{trade.id}</span>
-                          <span className="block truncate text-[11px] text-on-surface-variant">{trade.blurb}</span>
+                          <span className="block truncate text-sm font-bold text-white group-hover:text-white">{trade.id}</span>
+                          <span className="block truncate text-[11px] text-white/60">{trade.blurb}</span>
                         </span>
                       </Link>
                     );
@@ -113,8 +111,7 @@ export default function Navbar() {
       {role !== "worker" && <NavLink to="/workers" onClick={close} className={linkClass(mobile)}>Find workers</NavLink>}
       {user ? (
         <>
-          <NavLink to={dashboard} onClick={close} className={linkClass(mobile)}>{firstName ? `${firstName}'s dashboard` : "Dashboard"}</NavLink>
-          <NavLink to="/notifications" onClick={close} className={linkClass(mobile)}>Notifications</NavLink>
+                    <NavLink to="/notifications" onClick={close} className={linkClass(mobile)}>Notifications</NavLink>
           <NavLink to="/invoices" onClick={close} className={linkClass(mobile)}>Invoices</NavLink>
         </>
       ) : (
@@ -133,45 +130,53 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6">
-      <div className={`flex items-center justify-between gap-3 rounded-xl border bg-surface/80 px-3 py-2.5 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 sm:px-4 ${scrolled ? "border-neon-cyan/45 shadow-[0_18px_40px_-14px_rgba(0,240,255,0.35)]" : "border-neon-cyan/30 shadow-2xl"}`}>
+    <header className="sticky top-3 z-[100] mx-auto w-full max-w-7xl px-3 sm:px-6">
+      <div className={`relative isolate flex items-center justify-between gap-3 rounded-xl border bg-[#080808] px-3 py-2.5 shadow-2xl backdrop-blur-xl transition-[box-shadow,border-color] duration-300 sm:px-4 ${scrolled ? "border-white/35 shadow-[0_18px_40px_-14px_rgba(255,255,255,.12)]" : "border-white/20"}`}>
         <Logo />
-        <div className="relative hidden md:block">
-          <button type="button" onClick={() => { setOverflowOpen(v => !v); setJobsOpen(false); }}
-            aria-label="More menu" aria-expanded={overflowOpen}
-            className="grid h-10 w-10 place-items-center rounded-full border border-neon-cyan/35 bg-surface-lowest text-lg text-on-surface transition hover:border-neon-cyan hover:text-neon-cyan">
-            <FaEllipsisV />
-          </button>
-          {overflowOpen && (
-            <nav className="sheet-in absolute right-0 top-full z-50 mt-3 flex max-h-[78vh] w-[min(820px,calc(100vw-2rem))] flex-col gap-2 overflow-y-auto rounded-2xl border border-neon-cyan/35 bg-[#080e1d]/[.98] p-4 shadow-[0_24px_70px_-18px_rgba(0,240,255,.28)] backdrop-blur-2xl" aria-label="More navigation">
-              {links(true)}
-              {actions(true)}
-            </nav>
-          )}
-        </div>
+
+        {user && (
+          <Link to={dashboard} onClick={close}
+            className="ml-auto inline-flex min-h-10 items-center justify-center rounded-full border border-white/35 bg-white px-4 text-xs font-extrabold text-black shadow-sm transition hover:bg-white/85 sm:px-5 sm:text-sm">
+            Open Dashboard
+          </Link>
+        )}
+
         <div className="hidden items-center gap-2 md:flex">
-          <LiveClock className="hidden whitespace-nowrap font-mono text-xs font-semibold text-neon-cyan xl:inline" />
+          <LiveClock className="hidden whitespace-nowrap font-mono text-xs font-semibold text-white/75 xl:inline" />
           <RegionPicker />
           {actions(false)}
         </div>
-        <div className="relative">
+
+        <div className="relative ml-1 shrink-0">
           <button
-            className="btn-soft grid h-10 w-10 place-items-center rounded-full border border-outline-variant hover:border-neon-cyan/60"
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-black text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             onClick={() => { setOpen((v) => !v); setJobsOpen(false); }}
-            aria-label="More menu"
+            aria-label="Open navigation menu"
             aria-expanded={open}
             aria-haspopup="true"
           >
             <FaEllipsisV />
           </button>
           {open && (
-            <nav className="sheet-in absolute right-0 top-full z-50 mt-2 flex max-h-[82vh] w-[min(360px,calc(100vw-2rem))] flex-col gap-2 overflow-y-auto rounded-xl border border-neon-cyan/30 bg-surface/95 p-4 shadow-2xl backdrop-blur-xl" aria-label="More menu">
-              <div className="mb-1 border-b border-outline-variant pb-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Explore</div>
+            <nav
+              className="sheet-in absolute right-0 top-full z-[120] mt-2 flex max-h-[min(78vh,640px)] w-[min(320px,calc(100vw-1.5rem))] flex-col gap-2 overflow-y-auto overscroll-contain rounded-2xl border border-white/25 bg-[#050505] p-4 text-white shadow-[0_24px_80px_rgba(0,0,0,.9)]"
+              aria-label="WorkerConnect navigation"
+            >
+              <div className="mb-1 border-b border-white/20 pb-3 text-xs font-bold uppercase tracking-widest text-white/70">
+                Explore WorkerConnect
+              </div>
               {jobsMenu(true)}
               {links(true)}
+              {user && (
+                <Link to={dashboard} onClick={close}
+                  className="flex min-h-11 w-full items-center rounded-xl border border-white/30 bg-white px-4 py-3 text-left text-sm font-extrabold text-black transition hover:bg-white/85">
+                  Open Dashboard
+                </Link>
+              )}
               {actions(true)}
-              <div className="mt-1 flex items-center justify-between rounded-xl border border-outline-variant bg-surface-lowest p-3">
-                <LiveClock className="font-mono text-sm font-semibold text-neon-cyan" />
+              <div className="mt-1 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/[.04] p-3">
+                <LiveClock className="font-mono text-sm font-semibold text-white/80" />
                 <RegionPicker />
               </div>
             </nav>

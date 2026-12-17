@@ -240,9 +240,9 @@ export const TOPICS = [
   {
     id: "fees",
     audience: "worker",
-    kw: ["why cant i accept jobs", "why cant i accept", "jobs are paused", "paused", "platform fee", "platform fees", "20 rupees", "fee per job", "commission", "pay fee", "pay the fee", "unpaid fee", "unpaid fees", "jobs paused", "cant accept jobs", "fee due", "utr", "transaction id", "upi", "how much does workerconnect charge", "pay workerconnect"],
+    kw: ["why cant i accept jobs", "why cant i accept", "jobs are paused", "paused", "platform fee", "platform fees", "20 rupees", "5 percent", "5% commission", "fee per job", "commission", "pay fee", "pay the fee", "unpaid fee", "unpaid fees", "jobs paused", "cant accept jobs", "fee due", "utr", "transaction id", "upi", "how much does workerconnect charge", "pay workerconnect"],
     answer:
-      "WorkerConnect charges workers a flat platform fee (₹20 in India, shown in your own currency in the app) for every job they complete. Nothing is charged to join, and customers pay nothing extra.\n\nTo pay:\n1. On your dashboard, open Platform fees and tap Pay with UPI (or your country's local payment method when it is set up). Your UPI app opens with the amount filled in.\n2. Copy the transaction ID from your UPI app and enter it, then tap I've paid.\n3. We check our account and confirm it. A payment only counts once confirmed.\n\nIf you have 3 unpaid fees, new jobs are paused until you pay.",
+      "WorkerConnect charges workers a 5% commission on the agreed service price for every completed job. The amount is calculated automatically and added to the worker's platform-fee balance. Nothing is charged to join, and customers pay nothing extra.\n\nTo pay:\n1. On your dashboard, open Platform fees and tap Pay with UPI (or your country's local payment method when it is set up). Your UPI app opens with the amount filled in.\n2. Copy the transaction ID from your UPI app and enter it, then tap I've paid.\n3. We check our account and confirm it. A payment only counts once confirmed.\n\nIf you have 3 unpaid fees, new jobs are paused until you pay.",
     actions: [{ label: "Open my dashboard", to: "/worker-dashboard" }, MENTOR],
   },
   {
@@ -250,7 +250,7 @@ export const TOPICS = [
     audience: "any",
     kw: ["do i pay anything", "do i have to pay", "do i pay", "pay anything", "payment", "pay", "money", "charge", "price", "cost", "fee", "fees", "how much", "refund", "rupees", "paid"],
     answer:
-      "Customers pay the worker directly, outside WorkerConnect. Each worker shows a daily rate, so agree the final amount with the worker before the job starts. After the job is completed, pay the worker by the method selected for that booking (for example cash or UPI). Then tap 'I paid the worker directly' in your completed booking. The worker can confirm receipt; the booking shows payment confirmed only after both sides acknowledge it. This confirmation records what both parties report and does not move or verify money through WorkerConnect.\n\nWorkerConnect takes no service payment from customers. Workers pay WorkerConnect a separate flat platform fee (₹20 in India, shown in your own currency in the app) for every completed job.\n\nFor a payment disagreement, contact support. Keep your own payment receipt where available.",
+      "Customers pay the worker directly, outside WorkerConnect. Each worker shows a daily rate, so agree the final amount with the worker before the job starts. After the job is completed, pay the worker by the method selected for that booking (for example cash or UPI). Then tap 'I paid the worker directly' in your completed booking. The worker can confirm receipt; the booking shows payment confirmed only after both sides acknowledge it. This confirmation records what both parties report and does not move or verify money through WorkerConnect.\n\nWorkerConnect takes no service payment from customers. Workers pay WorkerConnect a separate 5% commission on the agreed service price for every completed job.\n\nFor a payment disagreement, contact support. Keep your own payment receipt where available.",
     actions: [MENTOR],
   },
   {

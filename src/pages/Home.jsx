@@ -5,8 +5,7 @@ import { FaBolt, FaCube, FaSearch, FaShieldAlt, FaSatelliteDish, FaRupeeSign, Fa
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { useRegion } from "../context/RegionContext";
-import { PLATFORM_FEE } from "../utils/fees";
+import { PLATFORM_COMMISSION_RATE } from "../utils/fees";
 import Reveal from "../components/Reveal";
 import Tilt from "../components/Tilt";
 import { HeroCube, GlassCube, Pyramid, Torus, Coin, Sphere, Pillar, FloatingField } from "../components/Obsidian3D";
@@ -45,7 +44,6 @@ const WHY = [
 const eyebrow = "font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan";
 
 function Home() {
-  const { money: rupees } = useRegion();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
 
@@ -112,13 +110,13 @@ function Home() {
         </div>
 
         {/* ------------------------------ trades ------------------------------ */}
-        <section className="relative overflow-hidden py-20">
-          <FloatingField items={[["torus", "4%", "10%", 60, "violet", 12], ["cube", "92%", "70%", 40, "cyan", 15], ["sphere", "88%", "8%", 22, "cyan"]]} />
+        <section className="relative overflow-hidden border-b border-white/10 py-20">
+          <FloatingField items={[["torus", "4%", "10%", 60, "violet", 12], ["cube", "92%", "70%", 40, "cyan", 15], ["sphere", "88%", "8%", 22, "violet"]]} />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-            <Reveal>
-              <p className={eyebrow}>Pick a trade</p>
-              <h2 className="ob-text-3d mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">Every skill, one tap away</h2>
-              <p className="mt-3 max-w-xl text-on-surface-variant">Hover or tap a tile to see what each trade covers, then find who's nearby.</p>
+            <Reveal className="text-center">
+              <p className={eyebrow}>Explore local expertise</p>
+              <h2 className="ob-text-3d mt-2 text-3xl font-extrabold sm:text-4xl">Every skill. One place.</h2>
+              <p className="mx-auto mt-3 max-w-xl text-on-surface-variant">Hover or tap a tile to see what each trade covers, then find who's nearby.</p>
             </Reveal>
             <ul className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
               {FEATURED.map((t, i) => (
@@ -157,7 +155,7 @@ function Home() {
                   <Tilt max={7} className="h-full"><div className="panel-3d h-full p-6">
                     <div className="flex items-center justify-between">
                       <span className="ob-step-cube">
-                        {i === 1 ? <Pyramid size={46} tone="cyan" duration={10} /> : <GlassCube size={44} tone={i === 0 ? "cyan" : "violet"} duration={10 + i * 2} />}
+                        {i === 1 ? <Pyramid size={46} tone="violet" duration={10} /> : <GlassCube size={44} tone={i === 0 ? "cyan" : "violet"} duration={10 + i * 2} />}
                       </span>
                       <span className="stat-3d font-display text-4xl font-extrabold text-neon-cyan/80">0{i + 1}</span>
                     </div>
@@ -221,7 +219,7 @@ function Home() {
                         <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-high">
                           <span
                             className="block h-full rounded-full"
-                            style={{ width: `${pct}%`, background: "linear-gradient(90deg,#2563EB,#00F0FF)", boxShadow: "0 0 10px #00F0FF" }}
+                            style={{ width: `${pct}%`, background: "linear-gradient(90deg,#6d5fae,#e2e8f0)", boxShadow: "0 0 10px #c4b5fd" }}
                           />
                         </span>
                       </li>
@@ -281,7 +279,7 @@ function Home() {
                 <li className="flex gap-3">
                   <FaRupeeSign className="mt-1 shrink-0 text-violet-glow" aria-hidden="true" />
                   <span>
-                    <b className="block font-display text-lg text-on-surface">A flat {rupees(PLATFORM_FEE)} per completed job</b>
+                    <b className="block font-display text-lg text-on-surface">{(PLATFORM_COMMISSION_RATE * 100).toFixed(0)}% commission per completed job</b>
                     Nothing to pay to join, and nothing is charged until a job is finished.
                   </span>
                 </li>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { collection, doc, onSnapshot, query, serverTimestamp, updateDoc, where } from "firebase/firestore";
+import { collection, deleteDoc, doc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where } from "firebase/firestore";
 
 import { db } from "../services/firebase";
 import { calculateDistance } from "../utils/distance";
@@ -9,7 +9,6 @@ const LIVE_MIN_INTERVAL_MS = 5_000; // never publish position more often than th
 const LIVE_MIN_MOVE_M = 15; // ...unless the worker really moved this far
 const LIVE_REFRESH_MS = 45_000; // still refresh when standing still, so the fix stays "fresh"
 
-const LIVE_CLEARED = { liveLat: null, liveLng: null, liveAccuracy: null, liveUpdatedAt: null };
 
 /**
  * The signed-in worker's online switch.
@@ -61,13 +60,14 @@ export function useWorkerPresence(uid) {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [id, online]);
+  }, [id, online, uid]);
 
 
-  // While online, publish the worker's CURRENT position (not the city typed at sign-up).
-  // Customers measure distance from this live fix.
+  // While online, save precise GPS privately at workerLocations/{uid}.
+  // Customer discovery uses service-area coordinates; accepted-job tracking
+  // shares precise GPS through the booking document.
   useEffect(() => {
-    if (!id || !online) {
+    if (!id || !uid || !online) {
       setLive({ status: "idle", message: "" });
       return;
     }
@@ -95,12 +95,14 @@ export function useWorkerPresence(uid) {
       last = { at: now, lat, lng };
 
       try {
-        await updateDoc(doc(db, "workers", id), {
-          liveLat: lat,
-          liveLng: lng,
-          liveAccuracy: Number.isFinite(accuracy) ? Math.round(accuracy) : null,
-          liveUpdatedAt: serverTimestamp(),
-        });
+        await setDoc(doc(db, "workerLocations", uid), {
+          uid,
+          workerId: id,
+          lat,
+          lng,
+          accuracy: Number.isFinite(accuracy) ? Math.round(accuracy) : null,
+          updatedAt: serverTimestamp(),
+        }, { merge: true });
         if (!cancelled) setLive({ status: "live", message: "" });
       } catch (err) {
         console.error("Live position write failed:", err);
@@ -139,20 +141,24 @@ export function useWorkerPresence(uid) {
       cancelled = true;
       navigator.geolocation.clearWatch(watchId);
     };
-  }, [id, online]);
+  }, [id, online, uid]);
 
   const setOnline = useCallback(
     async (next) => {
-      if (!id) return;
+      if (!id || !uid) return;
       setSaving(true);
       setError("");
       try {
         await updateDoc(doc(db, "workers", id), {
           available: next,
           lastSeen: serverTimestamp(),
-          // going offline also removes the published position
-          ...(next ? {} : LIVE_CLEARED),
         });
+        if (!next) {
+          // Remove the private GPS fix when the worker goes offline.
+          await deleteDoc(doc(db, "workerLocations", uid)).catch((locationErr) => {
+            console.warn("Could not clear private worker location:", locationErr.code);
+          });
+        }
       } catch (err) {
         console.error(err);
         setError(
@@ -164,7 +170,7 @@ export function useWorkerPresence(uid) {
         setSaving(false);
       }
     },
-    [id]
+    [id, uid]
   );
 
   return { loading, online, hasProfile: !!worker, saving, error, setOnline, live };

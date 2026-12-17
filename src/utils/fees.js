@@ -1,12 +1,18 @@
 import { toMillis } from "./time";
 
-export const PLATFORM_FEE = 20; // base-currency (INR) amount charged to the worker for every completed job
+export const PLATFORM_COMMISSION_RATE = 0.05; // 5% of the agreed service amount for each completed job
+
+/** Calculate a 5% commission, rounded to the nearest paise. */
+export function calculatePlatformCommission(serviceAmount) {
+  const amount = Math.max(0, Number(serviceAmount) || 0);
+  return Math.round((amount * PLATFORM_COMMISSION_RATE + Number.EPSILON) * 100) / 100;
+}
 export const MAX_UNPAID_JOBS = 3; // after this many unpaid fees, new jobs are paused
 export const OWNER_UPI = "8590980917@fam";
 export const OWNER_NAME = "WorkerConnect";
 
 /**
- * Where workers in each country pay the platform fee.
+ * Where workers in each country pay the platform commission.
  * India uses the UPI ID above. For another country add an entry, e.g. for Malaysia:
  *   MY: { id: "your DuitNow ID or bank account number", holder: "WorkerConnect Sdn Bhd", qr: "/duitnow-qr.png" }
  * (put the QR image in /public). Countries without an entry fall back to UPI with the amount shown in INR.

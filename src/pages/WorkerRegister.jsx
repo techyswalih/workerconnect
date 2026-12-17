@@ -210,7 +210,7 @@ function WorkerRegister() {
         title="This is a customer account"
         subtitle={`${user.email} is already registered as a customer, and an account can't switch roles.`}
         asideTitle="Jobs that come to you."
-        asidePoints={["Set your own daily rate", "Accept or decline every request", "Your live location is shared only for jobs you accept", "A flat ₹20 per completed job. Nothing before."]}
+        asidePoints={["Set your own daily rate", "Accept or decline every request", "Your live location is shared only for jobs you accept", "Only 5% commission on completed jobs. Nothing before."]}
       >
         <p className="text-sm text-muted">Log out and register with a different email address to become a worker.</p>
         <button onClick={() => logoutUser()} className="btn btn-plum btn-lg mt-5 w-full">
@@ -229,7 +229,7 @@ function WorkerRegister() {
         title="Join as a worker"
         subtitle="First create your account. We'll email you a link to confirm it's really you."
         asideTitle="Jobs that come to you."
-        asidePoints={["Set your own daily rate", "Accept or decline every request", "Your live location is shared only for jobs you accept", "A flat ₹20 per completed job. Nothing before."]}
+        asidePoints={["Set your own daily rate", "Accept or decline every request", "Your live location is shared only for jobs you accept", "Only 5% commission on completed jobs. Nothing before."]}
         footer={
           <>
             Already registered?{" "}
@@ -292,7 +292,7 @@ function WorkerRegister() {
       title="Tell customers about your work"
       subtitle="Last step. This is what customers see when they choose a worker."
       asideTitle="Jobs that come to you."
-      asidePoints={["Set your own daily rate", "Accept or decline every request", "Your live location is shared only for jobs you accept", "A flat ₹20 per completed job. Nothing before."]}
+      asidePoints={["Set your own daily rate", "Accept or decline every request", "Your live location is shared only for jobs you accept", "Only 5% commission on completed jobs. Nothing before."]}
     >
       <p className="mb-6 flex items-start gap-2 rounded-xl bg-saffron-300/30 p-3 text-sm text-plum-900" role="status">
         <FaCheckCircle className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />

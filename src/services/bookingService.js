@@ -11,7 +11,7 @@ import {
 
 import { db } from "./firebase";
 import { toMillis } from "../utils/time";
-import { PLATFORM_FEE } from "../utils/fees";
+import { PLATFORM_COMMISSION_RATE, calculatePlatformCommission } from "../utils/fees";
 import { generateCodes } from "../utils/codes";
 
 /** Bookings in these states are "live": they can still change. */
@@ -219,13 +219,17 @@ export const completeBookingWithPhotos = async (booking, photoDataUrls, endCode)
     });
   });
 
-  // The platform fee is created together with the completion: a job can't finish without it.
+  // The 5% platform commission is recorded atomically with job completion.
+  const serviceAmount = Number(booking.agreedAmount ?? booking.offeredAmount ?? 0);
+  const commissionAmount = calculatePlatformCommission(serviceAmount);
   batch.set(doc(db, "fees", booking.id), {
     bookingId: booking.id,
     workerUid: booking.workerUid,
     workerName: booking.workerName || null,
     customerName: booking.customerName || null,
-    amount: PLATFORM_FEE,
+    serviceAmount,
+    commissionRate: PLATFORM_COMMISSION_RATE,
+    amount: commissionAmount,
     status: "due",
     createdAt: serverTimestamp(),
   });

@@ -1,16 +1,16 @@
 /* ==================================================================
-   3D LAYER — black & gold
+   3D LAYER — obsidian monochrome
    Loaded after index.css. Adds beveled / pressable buttons, new button
    variants, rotating 3D objects and glare-tilt cards. Everything uses
-   the existing gold palette (#f0d070 / #d4af37 / #a8861f / #7d6330).
+   the existing monochrome palette (#F5F5F5 / #D4D4D4 / #888888 / #666666).
 =================================================================== */
 
 :root {
-  --g-light: #f0d070;
-  --g-mid: #d4af37;
-  --g-dark: #a8861f;
-  --g-edge: #6b5518;
-  --g-deep: #3a3012;
+  --g-light: #F5F5F5;
+  --g-mid: #D4D4D4;
+  --g-dark: #888888;
+  --g-edge: #555555;
+  --g-deep: #171717;
 }
 
 /* ------------------------------------------------------------------
@@ -21,8 +21,8 @@
   overflow: hidden;
   isolation: isolate;
   --lift: 4px;
-  --edge: #2a2209;
-  --glow: rgb(212 175 55 / 0);
+  --edge: #171717;
+  --glow: rgb(190 190 190 / 0);
   transition: transform 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), filter 0.2s,
     background-color 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -45,8 +45,8 @@
 .btn-primary,
 .btn-plum,
 .btn-gold {
-  --edge: #7d6330;
-  --glow: rgb(212 175 55 / 0.38);
+  --edge: #666666;
+  --glow: rgb(190 190 190 / 0.38);
   box-shadow:
     inset 0 1.5px 0 rgb(255 255 255 / 0.6),
     inset 0 -2px 0 rgb(0 0 0 / 0.16),
@@ -57,14 +57,14 @@
 .btn-soft {
   --edge: #14100a;
   box-shadow:
-    inset 0 1px 0 rgb(240 208 112 / 0.18),
+    inset 0 1px 0 rgb(245 245 245 / 0.18),
     0 var(--lift) 0 var(--edge),
     0 calc(var(--lift) + 8px) 16px -8px rgb(0 0 0 / 0.9);
 }
 .btn-outline {
-  --edge: #2a2209;
+  --edge: #171717;
   box-shadow:
-    inset 0 1px 0 rgb(240 208 112 / 0.12),
+    inset 0 1px 0 rgb(245 245 245 / 0.12),
     0 var(--lift) 0 var(--edge),
     0 calc(var(--lift) + 8px) 16px -8px rgb(0 0 0 / 0.9);
 }
@@ -94,7 +94,7 @@
 .btn-outline:hover:not(:disabled),
 .btn-danger:hover:not(:disabled),
 .btn-ok:hover:not(:disabled) {
-  box-shadow: 0 calc(var(--lift) + 2px) 0 var(--edge), 0 calc(var(--lift) + 14px) 22px -8px rgb(212 175 55 / 0.25);
+  box-shadow: 0 calc(var(--lift) + 2px) 0 var(--edge), 0 calc(var(--lift) + 14px) 22px -8px rgb(190 190 190 / 0.25);
 }
 .btn:active:not(:disabled) {
   transform: translateY(var(--lift));
@@ -109,21 +109,21 @@
   color: var(--g-light);
   background:
     linear-gradient(#0c0a05, #0c0a05) padding-box,
-    linear-gradient(145deg, #f0d070, #6b5518 45%, #d4af37) border-box;
+    linear-gradient(145deg, #F5F5F5, #555555 45%, #D4D4D4) border-box;
   border: 1.5px solid transparent;
   box-shadow:
-    inset 0 1px 0 rgb(240 208 112 / 0.28),
-    inset 0 -10px 18px -10px rgb(212 175 55 / 0.25),
+    inset 0 1px 0 rgb(245 245 245 / 0.28),
+    inset 0 -10px 18px -10px rgb(190 190 190 / 0.25),
     0 var(--lift) 0 var(--edge),
     0 calc(var(--lift) + 10px) 20px -8px rgb(0 0 0 / 0.9);
 }
 .btn-glass:hover:not(:disabled) {
-  color: #fff3c4;
+  color: #FFFFFF;
   box-shadow:
-    inset 0 1px 0 rgb(240 208 112 / 0.4),
-    inset 0 -10px 22px -8px rgb(212 175 55 / 0.45),
+    inset 0 1px 0 rgb(245 245 245 / 0.4),
+    inset 0 -10px 22px -8px rgb(190 190 190 / 0.45),
     0 calc(var(--lift) + 2px) 0 var(--edge),
-    0 calc(var(--lift) + 16px) 26px -8px rgb(212 175 55 / 0.35);
+    0 calc(var(--lift) + 16px) 26px -8px rgb(190 190 190 / 0.35);
 }
 
 /* NEW — round icon button */
@@ -147,22 +147,22 @@
   cursor: pointer;
   color: #1a1305;
   font-size: 1.15rem;
-  border: 1px solid #f7dc82;
+  border: 1px solid #FFFFFF;
   background:
     radial-gradient(circle at 32% 26%, #fff6cf 0 8%, rgb(255 246 207 / 0) 30%),
-    radial-gradient(circle at 50% 120%, #8a6d1f 0 20%, rgb(138 109 31 / 0) 60%),
-    radial-gradient(circle at 50% 40%, #f0d070, #c9a227 60%, #8a6d1f);
+    radial-gradient(circle at 50% 120%, #777777 0 20%, rgb(138 109 31 / 0) 60%),
+    radial-gradient(circle at 50% 40%, #F5F5F5, #BDBDBD 60%, #777777);
   box-shadow:
     inset 0 -5px 8px rgb(80 55 5 / 0.45),
     inset 0 3px 6px rgb(255 255 255 / 0.5),
-    0 6px 0 #5a4513,
-    0 16px 22px -6px rgb(212 175 55 / 0.5);
+    0 6px 0 #444444,
+    0 16px 22px -6px rgb(190 190 190 / 0.5);
   transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out);
 }
 .btn-orb:hover { transform: translateY(-3px) scale(1.04); }
 .btn-orb:active {
   transform: translateY(6px);
-  box-shadow: inset 0 -3px 6px rgb(80 55 5 / 0.5), 0 0 0 #5a4513, 0 4px 10px -4px rgb(212 175 55 / 0.5);
+  box-shadow: inset 0 -3px 6px rgb(80 55 5 / 0.5), 0 0 0 #444444, 0 4px 10px -4px rgb(190 190 190 / 0.5);
 }
 
 /* NEW — 3D pill chip (trade filters etc.) */
@@ -177,14 +177,14 @@
   color: var(--g-mid);
   background: linear-gradient(180deg, #1c1709, #0d0b05);
   border: 1px solid #4a3c18;
-  box-shadow: inset 0 1px 0 rgb(240 208 112 / 0.18), 0 3px 0 #1a1405, 0 8px 14px -8px #000;
+  box-shadow: inset 0 1px 0 rgb(245 245 245 / 0.18), 0 3px 0 #1a1405, 0 8px 14px -8px #000;
   transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out), color 0.15s, border-color 0.15s;
 }
 .chip3d:hover {
   transform: translateY(-2px);
   color: var(--g-light);
   border-color: var(--g-mid);
-  box-shadow: inset 0 1px 0 rgb(240 208 112 / 0.3), 0 5px 0 #1a1405, 0 12px 18px -8px rgb(212 175 55 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(245 245 245 / 0.3), 0 5px 0 #1a1405, 0 12px 18px -8px rgb(190 190 190 / 0.35);
 }
 .chip3d:active { transform: translateY(3px); box-shadow: 0 0 0 #1a1405; }
 
@@ -221,11 +221,11 @@
   font-size: calc(var(--s) * 0.38);
   color: var(--g-light);
   background:
-    radial-gradient(circle at 30% 25%, rgb(240 208 112 / 0.22), transparent 60%),
+    radial-gradient(circle at 30% 25%, rgb(245 245 245 / 0.22), transparent 60%),
     linear-gradient(145deg, #1d1809, #060502);
   border: 1.5px solid var(--g-mid);
   border-radius: 10px;
-  box-shadow: inset 0 0 22px rgb(212 175 55 / 0.28), 0 0 18px rgb(212 175 55 / 0.15);
+  box-shadow: inset 0 0 22px rgb(190 190 190 / 0.28), 0 0 18px rgb(190 190 190 / 0.15);
   backface-visibility: visible;
 }
 .cube__face:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
@@ -251,19 +251,19 @@
   inset: 0;
   border-radius: 9999px;
 }
-.coin__layer { background: linear-gradient(90deg, #7d6330, #d4af37 50%, #7d6330); }
+.coin__layer { background: linear-gradient(90deg, #666666, #D4D4D4 50%, #666666); }
 .coin__face {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: calc(var(--s) * 0.46);
-  color: #5a4513;
+  color: #444444;
   text-shadow: 0 1px 0 rgb(255 240 180 / 0.8), 0 -1px 0 rgb(60 40 5 / 0.5);
   background:
     radial-gradient(circle at 32% 28%, #fff1b8 0, rgb(255 241 184 / 0) 38%),
-    radial-gradient(circle at 50% 50%, #f0d070, #c9a227 62%, #a8861f);
-  border: 5px double #f7dc82;
+    radial-gradient(circle at 50% 50%, #F5F5F5, #BDBDBD 62%, #888888);
+  border: 5px double #FFFFFF;
   box-shadow: inset 0 0 14px rgb(90 60 5 / 0.5);
   backface-visibility: hidden;
 }
@@ -284,8 +284,8 @@
   border-radius: 9999px;
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  background: linear-gradient(135deg, #f0d070, #6b5518 50%, #d4af37);
-  filter: drop-shadow(0 0 6px rgb(212 175 55 / 0.45));
+  background: linear-gradient(135deg, #F5F5F5, #555555 50%, #D4D4D4);
+  filter: drop-shadow(0 0 6px rgb(190 190 190 / 0.45));
   transform-style: preserve-3d;
 }
 .gyro__ring:nth-child(1) { animation: gyro-a 9s linear infinite; }
@@ -295,8 +295,8 @@
   position: absolute;
   inset: 41%;
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, #fff6cf, #d4af37 45%, #6b5518);
-  box-shadow: 0 0 18px rgb(240 208 112 / 0.7);
+  background: radial-gradient(circle at 32% 28%, #fff6cf, #D4D4D4 45%, #555555);
+  box-shadow: 0 0 18px rgb(245 245 245 / 0.7);
 }
 
 /* sphere */
@@ -304,8 +304,8 @@
   border-radius: 9999px;
   background:
     radial-gradient(circle at 32% 26%, #fff6cf 0 6%, rgb(255 246 207 / 0) 28%),
-    radial-gradient(circle at 50% 40%, #f0d070, #c9a227 55%, #5a4513);
-  box-shadow: inset -6px -8px 14px rgb(60 40 5 / 0.55), 0 14px 24px -8px rgb(212 175 55 / 0.45);
+    radial-gradient(circle at 50% 40%, #F5F5F5, #BDBDBD 55%, #444444);
+  box-shadow: inset -6px -8px 14px rgb(60 40 5 / 0.55), 0 14px 24px -8px rgb(190 190 190 / 0.45);
 }
 
 .float { animation: bob 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -322,7 +322,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(240 208 112 / 0.28), transparent 55%);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(245 245 245 / 0.28), transparent 55%);
   mix-blend-mode: screen;
 }
 .tilt:hover > .tilt-glare { opacity: 1; }
@@ -335,11 +335,11 @@
   background: linear-gradient(160deg, #181407 0%, #0b0a05 60%, #050505 100%);
   border: 1px solid #4a3c18;
   box-shadow:
-    inset 0 1px 0 rgb(240 208 112 / 0.18),
-    0 1px 0 #6b5518,
+    inset 0 1px 0 rgb(245 245 245 / 0.18),
+    0 1px 0 #555555,
     0 6px 0 #1a1405,
     0 26px 40px -22px #000,
-    0 30px 60px -34px rgb(212 175 55 / 0.35);
+    0 30px 60px -34px rgb(190 190 190 / 0.35);
   transform-style: preserve-3d;
 }
 .deep-card .z-icon { transform: translateZ(46px); }
@@ -354,12 +354,12 @@
   border-radius: 1.1rem;
   font-size: 1.5rem;
   color: #1a1305;
-  background: linear-gradient(145deg, #f7dc82, #c9a227 55%, #8a6d1f);
+  background: linear-gradient(145deg, #FFFFFF, #BDBDBD 55%, #777777);
   box-shadow:
     inset 0 2px 0 rgb(255 255 255 / 0.55),
     inset 0 -4px 0 rgb(0 0 0 / 0.22),
-    0 6px 0 #5a4513,
-    0 16px 22px -8px rgb(212 175 55 / 0.55);
+    0 6px 0 #444444,
+    0 16px 22px -8px rgb(190 190 190 / 0.55);
 }
 
 /* trade tiles flip toward you on hover */
@@ -369,7 +369,7 @@
 }
 
 /* step numbers get a coin-like rim */
-ol .tile3d { box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.45), inset 0 -4px 0 rgb(0 0 0 / 0.22), 0 5px 0 #5a4513, 0 14px 18px -8px rgb(212 175 55 / 0.45); }
+ol .tile3d { box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.45), inset 0 -4px 0 rgb(0 0 0 / 0.22), 0 5px 0 #444444, 0 14px 18px -8px rgb(190 190 190 / 0.45); }
 
 /* cards across the app rise slightly toward the viewer */
 .surface { transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }

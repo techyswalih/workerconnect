@@ -1,0 +1,145 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function self(uid) { return signedIn() && request.auth.uid == uid; }
+    function admin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function participant(data) { return signedIn() && (data.customerId == request.auth.uid || data.workerUid == request.auth.uid); }
+
+    match /admins/{uid} {
+      allow get: if self(uid) || admin();
+      allow list: if admin();
+      allow write: if false;
+    }
+    match /users/{uid} {
+      allow read: if self(uid) || admin();
+      allow create: if self(uid) && request.resource.data.role in ['customer', 'worker'];
+      allow update: if self(uid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','isAdmin','admin']);
+      allow delete: if self(uid) || admin();
+    }
+    match /workers/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.verified != true;
+      allow update: if admin() || (signedIn() && resource.data.uid == request.auth.uid &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid','verified','verifiedAt','liveLat','liveLng','liveAccuracy','liveUpdatedAt']));
+      allow delete: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+    match /workerLocations/{uid} {
+      allow read, create, update, delete: if self(uid) || admin();
+    }
+    match /bookings/{id} {
+      allow read: if participant(resource.data) || admin();
+      allow create: if signedIn() && request.resource.data.customerId == request.auth.uid && request.resource.data.status == 'pending';
+      allow update: if admin() || (participant(resource.data) &&
+        request.resource.data.customerId == resource.data.customerId &&
+        request.resource.data.workerUid == resource.data.workerUid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status','statusUpdatedAt','startedAt','completedAt','counterAmount','negotiationStatus','negotiationUpdatedAt',
+          'agreedAmount','cancelReason','customerMarkedPaid','customerMarkedPaidAt','workerConfirmedPaid',
+          'workerConfirmedPaidAt','directPaymentStatus','workerLat','workerLng','workerHeading','locationUpdatedAt',
+          'photoCount','startCodeInput','endCodeInput','materialCharges','paymentMethod','paymentStatus','updatedAt'
+        ]));
+      allow delete: if admin();
+    }
+    match /bookingCodes/{id} {
+      allow read: if signedIn() && (resource.data.customerId == request.auth.uid || admin());
+      allow create: if signedIn() && getAfter(/databases/$(database)/documents/bookings/$(id)).data.customerId == request.auth.uid;
+      allow update, delete: if admin();
+    }
+    match /fees/{id} {
+      allow read: if admin() || (signedIn() && resource.data.workerUid == request.auth.uid);
+      allow create: if admin() || (signedIn() && request.resource.data.workerUid == request.auth.uid);
+      allow update: if admin() || (signedIn() && resource.data.workerUid == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','paymentRef','reportedAt']) &&
+        request.resource.data.status == 'reported');
+      allow delete: if admin();
+    }
+    match /reviews/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.customerId == request.auth.uid;
+      allow update, delete: if admin();
+    }
+    match /conversations/{id} {
+      allow read: if admin() || (signedIn() &&
+        (request.auth.uid in resource.data.get('participants', []) ||
+         request.auth.uid in resource.data.get('participantIds', []) ||
+         resource.data.get('customerId', '') == request.auth.uid ||
+         resource.data.get('workerUid', '') == request.auth.uid));
+      allow create: if signedIn() &&
+        (request.auth.uid in request.resource.data.get('participants', []) ||
+         request.auth.uid in request.resource.data.get('participantIds', []) ||
+         request.resource.data.get('customerId', '') == request.auth.uid ||
+         request.resource.data.get('workerUid', '') == request.auth.uid);
+      allow update: if admin() || (signedIn() &&
+        (request.auth.uid in resource.data.get('participants', []) ||
+         request.auth.uid in resource.data.get('participantIds', []) ||
+         resource.data.get('customerId', '') == request.auth.uid ||
+         resource.data.get('workerUid', '') == request.auth.uid));
+      allow delete: if admin();
+      match /messages/{messageId} {
+        function convo() { return get(/databases/$(database)/documents/conversations/$(id)).data; }
+        allow read: if admin() || (signedIn() &&
+          (request.auth.uid in convo().get('participants', []) ||
+           request.auth.uid in convo().get('participantIds', []) ||
+           convo().get('customerId', '') == request.auth.uid ||
+           convo().get('workerUid', '') == request.auth.uid));
+        allow create: if signedIn() && request.resource.data.senderId == request.auth.uid &&
+          (request.auth.uid in convo().get('participants', []) ||
+           request.auth.uid in convo().get('participantIds', []) ||
+           convo().get('customerId', '') == request.auth.uid ||
+           convo().get('workerUid', '') == request.auth.uid);
+        allow update: if admin() || (signedIn() &&
+          (request.auth.uid in convo().get('participants', []) ||
+           request.auth.uid in convo().get('participantIds', []) ||
+           convo().get('customerId', '') == request.auth.uid ||
+           convo().get('workerUid', '') == request.auth.uid));
+        allow delete: if admin();
+      }
+    }
+    match /notifications/{id} {
+      allow read: if admin() || (signedIn() &&
+        (resource.data.get('userId','') == request.auth.uid || resource.data.get('recipientId','') == request.auth.uid));
+      allow create: if signedIn();
+      allow update: if admin() || (signedIn() &&
+        (resource.data.get('userId','') == request.auth.uid || resource.data.get('recipientId','') == request.auth.uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']));
+      allow delete: if admin();
+    }
+    match /verifications/{uid} {
+      allow read: if self(uid) || admin();
+      allow create, update: if self(uid) && request.resource.data.uid == uid && request.resource.data.status == 'pending';
+      allow delete: if admin();
+    }
+    match /verificationFiles/{id} {
+      allow read: if admin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if admin();
+    }
+    match /workerDocuments/{id} {
+      allow read, delete: if admin() || (signedIn() && resource.data.workerUid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.workerUid == request.auth.uid;
+      allow update: if admin();
+    }
+    match /jobPhotos/{id} {
+      allow read: if admin() || (signedIn() && (resource.data.customerId == request.auth.uid || resource.data.workerUid == request.auth.uid));
+      allow create: if signedIn() && request.resource.data.workerUid == request.auth.uid;
+      allow update, delete: if admin();
+    }
+    match /invoices/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.get('participantIds', []);
+      allow create: if signedIn() && request.auth.uid in request.resource.data.get('participantIds', []);
+      allow update: if admin() || (signedIn() && request.auth.uid in resource.data.get('participantIds', []) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['materialCharges','totalAmount','paymentMethod','paymentStatus','updatedAt']));
+      allow delete: if admin();
+    }
+    match /calls/{id} {
+      allow read, create, update: if admin() || (signedIn() &&
+        (resource.data.get('callerId','') == request.auth.uid ||
+         resource.data.get('calleeId','') == request.auth.uid ||
+         request.resource.data.get('callerId','') == request.auth.uid ||
+         request.resource.data.get('calleeId','') == request.auth.uid));
+      allow delete: if admin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
