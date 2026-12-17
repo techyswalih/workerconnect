@@ -123,7 +123,7 @@ export default function ChatWidget() {
           <header className="relative overflow-hidden bg-lagoon-800 p-4 text-white">
             <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-gold-400/90" />
             <div className="relative flex items-center gap-3">
-              <span className="tile3d grid h-11 w-11 place-items-center rounded-2xl bg-gold-400 text-xl text-[#050A18]">
+              <span className="tile3d grid h-11 w-11 place-items-center rounded-2xl bg-gold-400 text-xl text-[#070708]">
                 <FaRobot aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">

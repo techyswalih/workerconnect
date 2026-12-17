@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FaBolt, FaCube, FaSearch, FaShieldAlt, FaSatelliteDish, FaRupeeSign } from "react-icons/fa";
+import { FaBolt, FaCube, FaSearch, FaShieldAlt, FaSatelliteDish, FaRupeeSign, FaRoute, FaUserCheck } from "react-icons/fa";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -9,61 +9,9 @@ import { useRegion } from "../context/RegionContext";
 import { PLATFORM_FEE } from "../utils/fees";
 import Reveal from "../components/Reveal";
 import Tilt from "../components/Tilt";
-import { FloatingCubes } from "../components/Objects3D";
+import { HeroCube, GlassCube, Pyramid, Torus, Coin, Sphere, Pillar, FloatingField } from "../components/Obsidian3D";
 import Stars from "../components/StarRating";
 import { TRADES } from "../utils/professions";
-
-const ROUTE = "M 85 310 L 145 310 L 145 265 L 365 265 L 365 110 L 430 110";
-
-const BUILDINGS = [
-  { left: 34, top: 28, w: 78, h: 58, z: 64 },
-  { left: 185, top: 26, w: 135, h: 60, z: 88 },
-  { left: 185, top: 145, w: 68, h: 84, z: 112 },
-  { left: 274, top: 150, w: 64, h: 78, z: 54 },
-  { left: 405, top: 155, w: 82, h: 74, z: 76 },
-  { left: 190, top: 292, w: 130, h: 56, z: 48 },
-];
-
-const BEACONS = [
-  { label: "Verified Electrician", left: 55, top: 294, z: 56, border: "border-neon-cyan", live: true },
-  { label: "Nearby Plumber", left: 300, top: 38, z: 96, border: "border-cyan-glow" },
-  { label: "Carpenter", left: 378, top: 278, z: 64, border: "border-warning" },
-];
-
-const CAMERAS = [
-  { id: "iso", label: "3D Iso", cls: "" },
-  { id: "follow", label: "Follow", cls: "cam-follow" },
-  { id: "top", label: "Radar", cls: "cam-top" },
-];
-
-/** Floating 3D trade cards, inspired by the supplied orbit reference image. */
-function CityMap() {
-  const orbitTrades = [TRADES.find(t => t.id === "Electrician"), TRADES.find(t => t.id === "Carpenter"),
-    TRADES.find(t => t.id === "Cleaner"), TRADES.find(t => t.id === "Welder"),
-    TRADES.find(t => t.id === "Plumber"), TRADES.find(t => t.id === "Locksmith")].filter(Boolean);
-  return (
-    <div className="trade-orbit relative mx-auto flex h-[340px] w-full max-w-[620px] items-center justify-center overflow-hidden sm:h-[440px]"
-      role="img" aria-label="Floating three-dimensional cards showing popular WorkerConnect services">
-      <div className="trade-orbit-glow absolute inset-x-8 bottom-5 h-16 rounded-full" />
-      {orbitTrades.map((trade, index) => {
-        const Icon = trade.icon;
-        return (
-          <div key={trade.id} className={`trade-orbit-card trade-orbit-card-${index + 1}`}
-            style={{ "--trade-color": trade.color, "--trade-on": trade.onColor }}>
-            <span className="trade-orbit-icon"><Icon /></span>
-            <span className="trade-orbit-label">{trade.id}</span>
-          </div>
-        );
-      })}
-      <div className="trade-orbit-center">
-        <span className="text-4xl text-neon-cyan"><FaCube /></span>
-        <span className="mt-2 text-sm font-extrabold text-on-surface">WorkerConnect</span>
-      </div>
-      <span className="trade-orbit-particle trade-orbit-particle-a" />
-      <span className="trade-orbit-particle trade-orbit-particle-b" />
-    </div>
-  );
-}
 
 const STEPS = [
   {
@@ -81,6 +29,17 @@ const STEPS = [
     body: "After they accept, their car moves on your map with a live arrival time.",
     icon: FaCube,
   },
+];
+
+const FEATURED = ["Electrician", "Plumber", "Carpenter", "Painter", "AC Technician", "Cleaner", "Welder", "Locksmith"]
+  .map((id) => TRADES.find((t) => t.id === id))
+  .filter(Boolean);
+
+const WHY = [
+  { title: "Live arrival", body: "Watch their car move toward you with an ETA.", icon: FaRoute, h: 150, tone: "cyan" },
+  { title: "Verified workers", body: "Workers verify their identity before taking jobs.", icon: FaUserCheck, h: 120, tone: "violet" },
+  { title: "Rates up front", body: "See each worker's daily rate before you book.", icon: FaRupeeSign, h: 170, tone: "cyan" },
+  { title: "Real reviews", body: "Only customers who finished a job can rate.", icon: FaShieldAlt, h: 100, tone: "violet" },
 ];
 
 const eyebrow = "font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan";
@@ -103,21 +62,16 @@ function Home() {
       <main>
         {/* ------------------------------ hero ------------------------------ */}
         <div className="relative">
-        <FloatingCubes />
+        <FloatingField />
         <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:pb-24 lg:pt-20">
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
-            <div className="rise inline-flex items-center gap-2 rounded-full border border-neon-cyan/40 bg-surface/85 px-4 py-1.5 shadow-lg backdrop-blur-md">
-              <span className="live-dot h-2.5 w-2.5 rounded-full" style={{ background: "#16A34A" }} aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold text-neon-cyan">LIVE 3D DISPATCH • WORKERS ONLINE</span>
-            </div>
-
-            <h1 className="rise text-3d text-balance text-4xl font-extrabold leading-[1.08] text-on-surface sm:text-5xl lg:text-[3.7rem]" style={{ "--d": "100ms" }}>
+            <h1 className="rise ob-text-3d text-balance text-4xl font-extrabold leading-[1.08] text-on-surface sm:text-5xl lg:text-[3.7rem]" style={{ "--d": "100ms" }}>
               Book a worker. Watch them arrive.
             </h1>
 
             <p className="rise max-w-prose text-lg text-on-surface-variant" style={{ "--d": "200ms" }}>
               Electricians, plumbers, carpenters and painters nearby. Send a request, and follow your worker on the
-              3D map from the moment they accept.
+              live map from the moment they accept.
             </p>
 
             <form onSubmit={search} className="rise flex w-full max-w-xl gap-2" role="search" style={{ "--d": "300ms" }}>
@@ -152,16 +106,46 @@ function Home() {
           </div>
 
           <div className="rise lg:col-span-7" style={{ "--d": "200ms" }}>
-            <CityMap />
+            <HeroCube />
           </div>
         </section>
         </div>
+
+        {/* ------------------------------ trades ------------------------------ */}
+        <section className="relative overflow-hidden py-20">
+          <FloatingField items={[["torus", "4%", "10%", 60, "violet", 12], ["cube", "92%", "70%", 40, "cyan", 15], ["sphere", "88%", "8%", 22, "cyan"]]} />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+            <Reveal>
+              <p className={eyebrow}>Pick a trade</p>
+              <h2 className="ob-text-3d mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">Every skill, one tap away</h2>
+              <p className="mt-3 max-w-xl text-on-surface-variant">Hover or tap a tile to see what each trade covers, then find who's nearby.</p>
+            </Reveal>
+            <ul className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+              {FEATURED.map((t, i) => (
+                <Reveal as="li" key={t.id} delay={i * 60}>
+                  <Link to={`/workers?q=${encodeURIComponent(t.id)}`} className="ob-flip block h-44" aria-label={`Find ${t.id}s: ${t.blurb}`}>
+                    <div className="ob-flip-inner">
+                      <div className="ob-flip-face" style={{ "--trade-color": t.color, "--trade-on": t.onColor }}>
+                        <span className="ob-trade-icon"><t.icon aria-hidden="true" /></span>
+                        <span className="font-display text-base font-bold text-on-surface">{t.id}</span>
+                      </div>
+                      <div className="ob-flip-face ob-flip-back">
+                        <span className="text-sm text-on-surface-variant">{t.blurb}</span>
+                        <span className="font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan">Find nearby →</span>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* --------------------------- how it works --------------------------- */}
         <section className="border-y border-neon-cyan/15 bg-surface-lowest/60 py-20 backdrop-blur-sm">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal>
-              <p className={eyebrow}>Protocol</p>
+              <p className={eyebrow}>How it works</p>
               <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">
                 From request to doorstep in three steps
               </h2>
@@ -172,8 +156,8 @@ function Home() {
                 <Reveal as="li" key={s.title} delay={i * 130} className="relative">
                   <Tilt max={7} className="h-full"><div className="panel-3d h-full p-6">
                     <div className="flex items-center justify-between">
-                      <span className="tile3d grid h-12 w-12 place-items-center rounded-xl bg-electric-blue text-xl text-white">
-                        <s.icon aria-hidden="true" />
+                      <span className="ob-step-cube">
+                        {i === 1 ? <Pyramid size={46} tone="cyan" duration={10} /> : <GlassCube size={44} tone={i === 0 ? "cyan" : "violet"} duration={10 + i * 2} />}
                       </span>
                       <span className="stat-3d font-display text-4xl font-extrabold text-neon-cyan/80">0{i + 1}</span>
                     </div>
@@ -186,11 +170,30 @@ function Home() {
           </div>
         </section>
 
+        {/* ------------------------------ why us ------------------------------ */}
+        <section className="relative overflow-hidden py-20">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+            <Reveal className="text-center">
+              <p className={eyebrow}>Why WorkerConnect</p>
+              <h2 className="ob-text-3d mx-auto mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">Built to get someone to your door</h2>
+            </Reveal>
+            <ul className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
+              {WHY.map((w, i) => (
+                <Reveal as="li" key={w.title} delay={i * 120} className="flex flex-col items-center text-center">
+                  <Pillar height={w.h} tone={w.tone}><w.icon /></Pillar>
+                  <h3 className="mt-6 font-display text-lg font-bold">{w.title}</h3>
+                  <p className="mt-1 text-sm text-on-surface-variant">{w.body}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* ------------------------------ reviews ------------------------------ */}
         <section className="border-y border-neon-cyan/15 bg-surface-lowest/60 py-20 backdrop-blur-sm">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
             <Reveal>
-              <p className={eyebrow}>Trust layer</p>
+              <p className={eyebrow}>Reviews</p>
               <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
                 Read what other customers said before you book
               </h2>
@@ -200,7 +203,8 @@ function Home() {
               </p>
             </Reveal>
 
-            <Reveal delay={150}>
+            <Reveal delay={150} className="relative">
+              <Coin size={84} icon="star" className="absolute -top-10 right-4 z-10 sm:right-10" />
               <div className="panel-3d mx-auto max-w-md p-6" aria-label="Example of a worker's rating breakdown" role="img">
                 <p className="mb-4 font-mono text-xs font-bold text-neon-cyan">EXAMPLE</p>
                 <div className="flex items-center gap-5">
@@ -234,8 +238,11 @@ function Home() {
           <Reveal className="mx-auto max-w-7xl">
             <div className="panel-3d relative grid gap-10 overflow-hidden p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center" style={{ borderColor: "rgb(167 139 250 / .5)" }}>
               <span aria-hidden="true" className="ambient -right-20 -top-24 h-72 w-72 bg-violet-accent/40" />
+              <Torus size={110} tone="violet" duration={14} className="absolute -bottom-8 -left-8 opacity-60" />
+              <Sphere size={22} tone="cyan" className="absolute right-10 top-8" />
               <div className="relative">
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-violet-glow">Command centre</p>
+                <Coin size={72} className="mb-6" />
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-violet-glow">For workers</p>
                 <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
                   Are you a tradesperson? Let the jobs come to you.
                 </h2>

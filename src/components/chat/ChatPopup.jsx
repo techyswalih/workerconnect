@@ -78,17 +78,17 @@ export default function ChatPopup({ booking, role, onClose }) {
 
   return (
     <section
-      className="fixed bottom-4 right-4 z-[100] animate-[popIn_.2s_ease-out] flex h-[min(520px,calc(100dvh-2rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#111111] text-[#00F0FF] shadow-2xl"
+      className="fixed bottom-4 right-4 z-[100] animate-[popIn_.2s_ease-out] flex h-[min(520px,calc(100dvh-2rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#2A2A32] bg-[#111111] text-[#00F0FF] shadow-2xl"
       role="dialog"
       aria-label={`Chat with ${contactName}`}
     >
-      <header className="flex items-center gap-3 border-b border-[#1E3A5F] bg-[#0C152B] px-4 py-3">
+      <header className="flex items-center gap-3 border-b border-[#2A2A32] bg-[#0E0E11] px-4 py-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#00F0FF] text-black"><FaComments /></span>
         <div className="min-w-0 flex-1">
           <h2 className="truncate font-display text-lg font-extrabold text-3d-sm">{contactName}</h2>
           <p className="text-xs text-[#38BDF8]">Private booking chat</p>
         </div>
-        <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-[#00F0FF] hover:bg-[#1E3A5F]" aria-label="Close chat">
+        <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-[#00F0FF] hover:bg-[#2A2A32]" aria-label="Close chat">
           <FaTimes />
         </button>
       </header>
@@ -100,7 +100,7 @@ export default function ChatPopup({ booking, role, onClose }) {
           <p className="py-8 text-center text-sm text-[#38BDF8]">The conversation couldn't be opened.</p>
         ) : messages.length ? messages.map((message) => (
           <div key={message.id} className={`flex ${message.senderId === user?.uid ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${message.senderId === user?.uid ? "bg-[#00F0FF] text-black" : "bg-[#0C152B] text-[#00F0FF]"}`}>
+            <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${message.senderId === user?.uid ? "bg-[#00F0FF] text-black" : "bg-[#0E0E11] text-[#00F0FF]"}`}>
               <p className="whitespace-pre-wrap break-words">{message.text}</p>
               <p className="mt-1 text-right text-[10px] text-[#38BDF8]">
                 {(message.createdAt?.toDate ? time(message.createdAt.toDate()) : "") || "Sending…"}
@@ -112,7 +112,7 @@ export default function ChatPopup({ booking, role, onClose }) {
         )}
       </div>
 
-      <form onSubmit={submit} className="flex gap-2 border-t border-[#1E3A5F] bg-[#0C152B] p-3">
+      <form onSubmit={submit} className="flex gap-2 border-t border-[#2A2A32] bg-[#0E0E11] p-3">
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -120,7 +120,7 @@ export default function ChatPopup({ booking, role, onClose }) {
           disabled={!conversationId || opening || sending}
           placeholder="Write a message…"
           aria-label="Write a message"
-          className="min-w-0 flex-1 rounded-xl border border-[#1E3A5F] bg-black px-3 py-2 text-sm text-[#00F0FF] outline-none placeholder:text-[#7a6428] focus:border-[#00F0FF]"
+          className="min-w-0 flex-1 rounded-xl border border-[#2A2A32] bg-black px-3 py-2 text-sm text-[#00F0FF] outline-none placeholder:text-[#7a6428] focus:border-[#00F0FF]"
         />
         <button
           type="submit"

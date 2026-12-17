@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './obsidian.css'
 import App from './App.jsx'
 
 // Lets the site install like an app and open offline. Only on the live site, never while developing.

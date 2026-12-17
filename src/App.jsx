@@ -101,8 +101,8 @@ function App() {
             fontSize: "0.92rem",
             boxShadow: "0 12px 32px -10px rgba(0, 240, 255, 0.35)",
           },
-          success: { iconTheme: { primary: "#00F0FF", secondary: "#050A18" } },
-          error: { iconTheme: { primary: "#F87171", secondary: "#050A18" } },
+          success: { iconTheme: { primary: "#00F0FF", secondary: "#070708" } },
+          error: { iconTheme: { primary: "#F87171", secondary: "#070708" } },
         }}
       />
     </AuthProvider>
