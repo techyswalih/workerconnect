@@ -22,7 +22,7 @@ function Shield({ glow, glow2 }) {
           <circle cx="64" cy="64" r="52" fill="none" stroke="#38BDF8" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="10 8" />
           <circle cx="64" cy="12" r="4" fill={glow} />
         </g>
-        <path d="M64 24 L94 36 V64 C94 84 78 98 64 104 C50 98 34 84 34 64 V36 Z" fill="#111C38" stroke="url(#shieldGrad)" strokeWidth="3" />
+        <path d="M64 24 L94 36 V64 C94 84 78 98 64 104 C50 98 34 84 34 64 V36 Z" fill="#141417" stroke="url(#shieldGrad)" strokeWidth="3" />
         <path d="M56 64 L62 70 L74 56" fill="none" stroke={glow} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>

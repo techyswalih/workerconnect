@@ -42,7 +42,7 @@ export default function LiveCar({ target, heading, title }) {
       path: CAR_PATH,
       fillColor: "#00F0FF",
       fillOpacity: 1,
-      strokeColor: "#050A18",
+      strokeColor: "#070708",
       strokeWeight: 2,
       scale: 1.7,
       rotation: heading,
