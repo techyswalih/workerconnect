@@ -8,7 +8,8 @@ import Footer from "../components/Footer";
 import { PLATFORM_COMMISSION_RATE } from "../utils/fees";
 import Reveal from "../components/Reveal";
 import Tilt from "../components/Tilt";
-import { HeroCube, GlassCube, Pyramid, Torus, Coin, Sphere, Pillar, FloatingField } from "../components/Obsidian3D";
+import TrackingDemo from "../components/TrackingDemo";
+import { TradeWheel, GlassCube, Pyramid, Torus, Coin, Sphere, Pillar, FloatingField } from "../components/Obsidian3D";
 import Stars from "../components/StarRating";
 import { TRADES } from "../utils/professions";
 
@@ -104,7 +105,7 @@ function Home() {
           </div>
 
           <div className="rise lg:col-span-7" style={{ "--d": "200ms" }}>
-            <HeroCube />
+            <TrackingDemo />
           </div>
         </section>
         </div>
@@ -116,9 +117,10 @@ function Home() {
             <Reveal className="text-center">
               <p className={eyebrow}>Explore local expertise</p>
               <h2 className="ob-text-3d mt-2 text-3xl font-extrabold sm:text-4xl">Every skill. One place.</h2>
-              <p className="mx-auto mt-3 max-w-xl text-on-surface-variant">Hover or tap a tile to see what each trade covers, then find who's nearby.</p>
+              <p className="mx-auto mt-3 max-w-xl text-on-surface-variant">Watch the wheel, or hover a tile below to see what each trade covers.</p>
             </Reveal>
-            <ul className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+            <TradeWheel trades={TRADES} />
+            <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
               {FEATURED.map((t, i) => (
                 <Reveal as="li" key={t.id} delay={i * 60}>
                   <Link to={`/workers?q=${encodeURIComponent(t.id)}`} className="ob-flip block h-44" aria-label={`Find ${t.id}s: ${t.blurb}`}>

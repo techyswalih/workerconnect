@@ -254,3 +254,56 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ob-cube, .ob-pyramid, .ob-torus, .ob-coin, .ob-ring, .ob-sat, .ob-hero-stage, .ob-float, .ob-pillar { animation: none !important; }
 }
+
+/* ------------------------- tracking demo extras ------------------------- */
+.td-car {
+  position: absolute; left: 0; top: 0; z-index: 5; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+  background: linear-gradient(160deg, #fff, #c4b5fd); color: #111; font-size: 21px;
+  box-shadow: 0 0 0 6px rgb(255 255 255 / .12), 0 0 22px rgb(196 181 253 / .9), 0 6px 0 #4c3f86;
+  offset-rotate: auto; offset-anchor: center; animation: td-drive 9s cubic-bezier(.45, 0, .55, 1) infinite;
+  transform: translateZ(14px);
+}
+@keyframes td-drive { 0% { offset-distance: 0%; } 85%, 100% { offset-distance: 100%; } }
+.td-home {
+  position: absolute; z-index: 4; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  background: #34d399; color: #04140d; font-size: 16px; box-shadow: 0 0 0 8px rgb(52 211 153 / .18), 0 0 24px #34d399;
+  transform: translateZ(10px); animation: wc-map-pulse 2s ease-out infinite;
+}
+.td-eta {
+  position: absolute; left: 50%; bottom: 14px; z-index: 6; translate: -50% 0; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .2); background: rgb(8 8 10 / .92);
+  color: #f4f4f5; font-size: 12px; font-weight: 700; box-shadow: 0 12px 30px rgb(0 0 0 / .7), 0 4px 0 #000; backdrop-filter: blur(8px);
+}
+.td-eta b { margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: #fff; color: #000; }
+
+/* ---------------------------- job wheel ---------------------------- */
+.ob-wheel { position: relative; display: grid; place-items: center; height: 460px; perspective: 1200px; isolation: isolate; }
+.ob-wheel-tilt { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-14deg); }
+.ob-wheel-spin { position: absolute; transform-style: preserve-3d; animation: ob-wheel-turn 24s linear infinite; }
+.ob-wheel:hover .ob-wheel-spin, .ob-wheel:hover .ob-wheel-tile { animation-play-state: paused; }
+@keyframes ob-wheel-face { from { transform: rotateY(calc(var(--a) * -1)); } to { transform: rotateY(calc(360deg - var(--a))); } }
+@keyframes ob-wheel-turn { from { transform: rotateY(0); } to { transform: rotateY(-360deg); } }
+.ob-wheel-item { position: absolute; transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(270px); }
+.ob-wheel-tile {
+  display: flex; width: 104px; height: 118px; margin: -59px 0 0 -52px; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 20px; border: 1px solid rgb(255 255 255 / .16);
+  animation: ob-wheel-face 24s linear infinite;
+  background: linear-gradient(150deg, rgb(255 255 255 / .1), transparent 45%), linear-gradient(160deg, #1c1c22, #09090b);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 6px 0 #000, 0 20px 30px -10px rgb(0 0 0 / .9);
+}
+.ob-wheel-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; font-size: 24px;
+  background: var(--trade-color); color: var(--trade-on);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), inset 0 -4px 0 rgb(0 0 0 / .25), 0 0 22px color-mix(in srgb, var(--trade-color) 45%, transparent); }
+.ob-wheel-label { font-size: 11px; font-weight: 800; color: #f4f4f5; text-align: center; line-height: 1.1; padding-inline: 6px; }
+.ob-wheel-rim { position: absolute; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
+  border: 2px dashed rgb(196 181 253 / .3); transform: rotateX(90deg); box-shadow: 0 0 40px rgb(196 181 253 / .12); }
+.ob-wheel-hub { position: absolute; display: grid; place-items: center; width: 200px; height: 200px; margin: -100px 0 0 -100px; transform-style: preserve-3d; transform: rotateX(14deg); }
+.ob-wheel-hub .ob-scene { transform-style: preserve-3d; }
+.ob-wheel-hub .ob-ring { inset: 0; }
+.ob-wheel-hub .ob-ring-b { inset: 26px; }
+.ob-wheel-floor { position: absolute; bottom: 30px; width: 70%; height: 80px; border-radius: 50%; background: radial-gradient(ellipse, rgb(196 181 253 / .22), transparent 70%); filter: blur(12px); }
+@media (max-width: 640px) {
+  .ob-wheel { height: 300px; }
+  .ob-wheel-tilt { scale: .5; }
+}
+@media (prefers-reduced-motion: reduce) { .ob-wheel-spin, .ob-wheel-tile, .td-car, .td-home { animation: none !important; } .td-car { offset-distance: 60%; } }
