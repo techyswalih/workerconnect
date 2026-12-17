@@ -137,7 +137,7 @@ export default function VerifyEmail() {
       ]}
     >
       <div className="text-center">
-        <span className="tile3d mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gold-400 text-3xl text-[#0a0a0a]">
+        <span className="tile3d mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gold-400 text-3xl text-[#050A18]">
           <FaEnvelopeOpenText aria-hidden="true" />
         </span>
         <p className="mt-5 text-muted">We sent a confirmation link to</p>

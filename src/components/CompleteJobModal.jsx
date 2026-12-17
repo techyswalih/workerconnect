@@ -6,7 +6,7 @@ import { Spinner } from "./Loader";
 import { completeBookingWithPhotos } from "../services/bookingService";
 import { compressImage } from "../utils/image";
 import { useRegion } from "../context/RegionContext";
-import { PLATFORM_FEE } from "../utils/fees";
+import { calculatePlatformCommission } from "../utils/fees";
 import { CODE_LENGTH, cleanCode, isCode } from "../utils/codes";
 
 const MAX_PHOTOS = 4;
@@ -14,6 +14,8 @@ const MAX_PHOTOS = 4;
 /** Worker adds proof photos, then the job is completed. */
 export default function CompleteJobModal({ booking, onClose, onDone }) {
   const { money, money: rupees } = useRegion();
+  const agreedServiceAmount = Number(booking.agreedAmount ?? booking.offeredAmount ?? 0);
+  const commissionAmount = calculatePlatformCommission(agreedServiceAmount);
   const [photos, setPhotos] = useState([]);
   const [endCode, setEndCode] = useState("");
   const [processing, setProcessing] = useState(false);
@@ -82,7 +84,7 @@ export default function CompleteJobModal({ booking, onClose, onDone }) {
             <h2 className="text-2xl font-extrabold text-lagoon-900">Complete this job</h2>
             <p className="mt-1 text-sm text-muted">
               Job for <b className="text-ink">{booking.customerName || "customer"}</b>. Add 1 to {MAX_PHOTOS} photos
-              of the finished work. The WorkerConnect team can see them. Finishing adds a {rupees(PLATFORM_FEE)} platform fee.
+              of the finished work. The WorkerConnect team can see them. WorkerConnect charges a 5% commission on the agreed job price.
             </p>
           </div>
           <button
@@ -99,6 +101,10 @@ export default function CompleteJobModal({ booking, onClose, onDone }) {
           <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">Agreed customer payment</p>
           <p className="font-display text-2xl font-extrabold text-emerald-900">{money(booking.agreedAmount ?? booking.offeredAmount ?? 0)}</p>
           <p className="mt-1 text-xs text-emerald-900">This is the amount the customer agreed to pay you.</p>
+          <div className="mt-3 border-t border-emerald-200 pt-3">
+            <div className="flex justify-between text-sm text-emerald-900"><span>WorkerConnect commission (5%)</span><b>{money(commissionAmount)}</b></div>
+            <div className="mt-1 flex justify-between text-sm font-bold text-emerald-950"><span>Your amount after commission</span><span>{money(Math.max(0, agreedServiceAmount - commissionAmount))}</span></div>
+          </div>
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-3">

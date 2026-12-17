@@ -1,0 +1,978 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerConnect — The Future of Local Services Is Here</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'neon-cyan': '#00F0FF',
+        'cyan-glow': '#38BDF8',
+        'violet-accent': '#7C3AED',
+        'violet-glow': '#A78BFA',
+        'metallic-silver': '#CBD5E1',
+        'navy-deep': '#050A18',
+        'charcoal': '#0C152B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#052E16',
+        'on-success-container': '#4ADE80',
+        'warning': '#EA580C',
+        'on-warning': '#212121',
+        'warning-container': '#431407',
+        'on-warning-container': '#FB923C',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0284C7',
+        'light-on-secondary': '#131313',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1326',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#38BDF8',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#050A18',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#00F0FF',
+        'dark-on-secondary': '#050A18',
+        'dark-secondary-container': '#0F294A',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#050A18',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#050A18',
+        'dark-surface-dim': '#030712',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070D1F',
+        'dark-surface-container-low': '#0C152B',
+        'dark-surface-container': '#111C38',
+        'dark-surface-container-high': '#18264A',
+        'dark-surface-container-highest': '#21325E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#050A18',
+        'dark-inverse-primary': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* 3D Extruded Typography */
+    .text-3d {
+      text-shadow:
+        0 1px 0 rgba(56, 189, 248, 0.35),
+        0 2px 0 rgba(30, 58, 138, 0.7),
+        0 4px 0 rgba(5, 10, 24, 0.95),
+        0 10px 24px rgba(0, 240, 255, 0.25);
+    }
+    .stat-3d {
+      text-shadow:
+        0 1px 0 rgba(0, 240, 255, 0.6),
+        0 3px 0 rgba(29, 78, 216, 0.8),
+        0 5px 0 rgba(3, 7, 18, 0.95),
+        0 12px 24px rgba(0, 240, 255, 0.3);
+    }
+
+    /* 3D Extruded Buttons (Primary & Secondary Depth Tiers) */
+    .btn-3d-primary {
+      border-top: 1px solid rgba(186, 230, 253, 0.65);
+      box-shadow: 0 6px 0 #002682, 0 14px 30px -4px rgba(0, 240, 255, 0.4);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-3d-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 #002682, 0 20px 38px -4px rgba(0, 240, 255, 0.58);
+    }
+    .btn-3d-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #002682, 0 6px 14px -2px rgba(0, 240, 255, 0.35);
+    }
+
+    .btn-3d-secondary {
+      border-top: 1px solid rgba(203, 213, 225, 0.35);
+      box-shadow: 0 4px 0 #070D1F, 0 10px 20px -4px rgba(124, 58, 237, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-3d-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #070D1F, 0 14px 26px -4px rgba(0, 240, 255, 0.3);
+    }
+    .btn-3d-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #070D1F, 0 4px 10px -2px rgba(0, 240, 255, 0.2);
+    }
+
+    /* 3D City Map Stage */
+    .city-viewport {
+      perspective: 1200px;
+      perspective-origin: 50% 42%;
+    }
+    .city-plane {
+      transform-style: preserve-3d;
+      transform: rotateX(56deg) rotateZ(-26deg);
+      transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .city-plane.cam-top { transform: rotateX(16deg) rotateZ(-4deg); }
+    .city-plane.cam-follow { transform: rotateX(62deg) rotateZ(-42deg) scale(1.06); }
+
+    .bldg { position: absolute; transform-style: preserve-3d; }
+    .bldg-face { position: absolute; inset: 0; backface-visibility: hidden; }
+    .bldg-top {
+      transform: translateZ(var(--h));
+      background: linear-gradient(135deg, rgba(33, 50, 94, 0.96), rgba(12, 21, 43, 0.98));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.16);
+    }
+    .bldg-front {
+      height: var(--h); bottom: 0; transform-origin: bottom center; transform: rotateX(-90deg);
+      background: linear-gradient(180deg, rgba(24, 38, 74, 0.96) 0%, rgba(3, 7, 18, 0.98) 100%);
+      border-top: 1px solid rgba(0, 240, 255, 0.45);
+    }
+    .bldg-side {
+      width: var(--h); right: 0; transform-origin: right center; transform: rotateY(90deg);
+      background: linear-gradient(180deg, rgba(17, 28, 56, 0.96) 0%, rgba(3, 7, 18, 0.98) 100%);
+      border-top: 1px solid rgba(124, 58, 237, 0.4);
+    }
+
+    /* Deep 3D Glass Panels */
+    .panel-3d {
+      transform-style: preserve-3d;
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(203, 213, 225, 0.2);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .panel-3d:hover {
+      transform: translateY(-7px) rotateX(3deg) rotateY(-2deg);
+      box-shadow: 0 30px 60px -14px rgba(0, 240, 255, 0.25), 0 0 0 1px rgba(0, 240, 255, 0.45), inset 0 1px 0 rgba(203, 213, 225, 0.35);
+    }
+
+    .holo-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateZ(72px); }
+      50% { transform: translateY(-8px) translateZ(84px); }
+    }
+    @keyframes pulseBeacon {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .beacon-ring { animation: pulseBeacon 2.2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .route-dash { stroke-dasharray: 10 6; animation: dashFlow 1.4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .beacon-ring, .route-dash { animation: none; }
+      .panel-3d:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body antialiased selection:bg-neon-cyan selection:text-dark-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 3D Spatial Grid Backdrop -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 holo-grid opacity-35"></div>
+
+    <!-- Floating Futuristic 3D Navigation Bar -->
+    <header class="sticky top-3 z-50 mx-auto w-full max-w-7xl px-gutter-md sm:px-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md rounded-xl border border-neon-cyan/30 bg-dark-surface-container/80 px-gutter-md py-3 shadow-2xl backdrop-blur-xl">
+        <a href="#top" class="flex items-center gap-gutter-sm rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+          <span class="grid h-10 w-10 place-items-center rounded-md border border-neon-cyan/60 bg-electric-blue text-dark-on-primary-container shadow-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface text-3d" data-design-text-token="headline-sm">WorkerConnect</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg rounded-full border border-dark-outline-variant bg-dark-surface-container-lowest/80 px-gutter-lg py-2">
+          <a href="#categories" class="font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change hover:text-neon-cyan" data-design-text-token="label-lg">3D Trades</a>
+          <a href="#discovery" class="font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change hover:text-neon-cyan" data-design-text-token="label-lg">Marketplace</a>
+          <a href="#dashboards" class="font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change hover:text-neon-cyan" data-design-text-token="label-lg">Command Center</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change hover:text-neon-cyan" data-design-text-token="label-lg">Protocol</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#dashboards" class="btn-3d-secondary hidden sm:inline-flex items-center justify-center rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 text-dark-on-surface">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+          </a>
+          <a href="#discovery" class="btn-3d-primary inline-flex items-center justify-center rounded-md bg-electric-blue px-gutter-md py-2 text-dark-on-primary-container">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Launch Grid</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="btn-3d-secondary md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden mt-2 rounded-xl border border-neon-cyan/30 bg-dark-surface-container/95 p-gutter-md backdrop-blur-xl md:hidden">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#categories" class="rounded-md px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface hover:bg-dark-surface-container-high" data-design-text-token="label-lg">3D Trades</a>
+          <a href="#discovery" class="rounded-md px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface hover:bg-dark-surface-container-high" data-design-text-token="label-lg">Marketplace</a>
+          <a href="#dashboards" class="rounded-md px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface hover:bg-dark-surface-container-high" data-design-text-token="label-lg">Command Center</a>
+          <a href="#how-it-works" class="rounded-md px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface hover:bg-dark-surface-container-high" data-design-text-token="label-lg">Protocol</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 relative z-10">
+
+      <!-- HERO SECTION: Immersive 3D Environment + Interactive 3D City Map -->
+      <section id="top" class="mx-auto grid max-w-7xl items-center gap-gutter-xl px-gutter-md py-12 sm:px-gutter-lg lg:grid-cols-12 lg:py-16">
+
+        <div class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm rounded-full border border-neon-cyan/40 bg-dark-surface-container/85 px-gutter-md py-1.5 backdrop-blur-md shadow-lg">
+            <span class="h-2.5 w-2.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-neon-cyan tabular-nums" data-design-text-token="label-md">LIVE 3D DISPATCH • 1,482 UNITS ONLINE</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-3d text-balance" data-design-text-token="display-lg">
+            The Future of Local Services Is Here.
+          </h1>
+
+          <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Locate verified skilled professionals on a live 3D spatial city grid. Negotiate rates upfront, verify arrival with start/end codes, and settle directly via cash or UPI.
+          </p>
+
+          <!-- 3D Extruded Action Buttons -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#discovery" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d-primary inline-flex items-center justify-center gap-gutter-sm rounded-md bg-electric-blue px-gutter-lg py-3.5 text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">radar</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Find a Worker</span>
+            </a>
+            <a href="#dashboards" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="btn-3d-secondary inline-flex items-center justify-center gap-gutter-sm rounded-md border border-neon-cyan/50 bg-dark-surface-container-high px-gutter-lg py-3.5 text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-lg text-neon-cyan" aria-hidden="true">precision_manufacturing</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Become a Worker</span>
+            </a>
+          </div>
+
+          <!-- Extruded 3D Statistics -->
+          <div class="grid w-full grid-cols-3 gap-gutter-md pt-gutter-md">
+            <div class="panel-3d rounded-xl border border-neon-cyan/30 bg-dark-surface-container/80 p-gutter-md backdrop-blur-md">
+              <span class="block font-display text-headline-md text-neon-cyan stat-3d tabular-nums" data-design-text-token="headline-md">48.2K+</span>
+              <span class="block font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Jobs Verified</span>
+            </div>
+            <div class="panel-3d rounded-xl border border-violet-glow/30 bg-dark-surface-container/80 p-gutter-md backdrop-blur-md">
+              <span class="block font-display text-headline-md text-metallic-silver stat-3d tabular-nums" data-design-text-token="headline-md">6 min</span>
+              <span class="block font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Median ETA</span>
+            </div>
+            <div class="panel-3d rounded-xl border border-success/40 bg-dark-surface-container/80 p-gutter-md backdrop-blur-md">
+              <span class="block font-display text-headline-md text-on-success-container stat-3d tabular-nums" data-design-text-token="headline-md">0%</span>
+              <span class="block font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">UPI Markup</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Futuristic 3D City Map -->
+        <div class="lg:col-span-7">
+          <div class="panel-3d relative rounded-xl border border-neon-cyan/45 bg-dark-surface-container-lowest/90 p-gutter-md backdrop-blur-xl">
+            <div class="relative z-20 mb-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm rounded-lg border border-dark-outline-variant bg-dark-surface-container/90 px-gutter-md py-2.5">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="h-2.5 w-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-mono text-mono-md text-neon-cyan tabular-nums" data-design-text-token="mono-md">3D SECTOR GRID • LIVE TELEMETRY</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="3D Map Camera Angle">
+                <button type="button" data-cam="iso" class="cam-btn btn-3d-primary rounded-sm bg-electric-blue px-2.5 py-1 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">3D Iso</button>
+                <button type="button" data-cam="follow" class="cam-btn btn-3d-secondary rounded-sm border border-dark-outline-variant bg-dark-surface-container-high px-2.5 py-1 font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Follow</button>
+                <button type="button" data-cam="top" class="cam-btn btn-3d-secondary rounded-sm border border-dark-outline-variant bg-dark-surface-container-high px-2.5 py-1 font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Radar</button>
+              </div>
+            </div>
+
+            <div class="city-viewport relative h-96 sm:h-[460px] w-full overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface-dim">
+              <div id="city-plane" class="city-plane absolute inset-0 flex items-center justify-center">
+                <div class="relative h-[380px] w-[520px] rounded-xl border border-neon-cyan/40 bg-dark-surface-container-lowest holo-grid shadow-2xl" style="transform-style: preserve-3d;">
+                  <svg viewBox="0 0 520 380" class="absolute inset-0 h-full w-full" aria-hidden="true">
+                    <g stroke="#18264A" stroke-width="18" stroke-linecap="round" fill="none">
+                      <path d="M 0 110 L 520 110"></path><path d="M 0 265 L 520 265"></path>
+                      <path d="M 145 0 L 145 380"></path><path d="M 365 0 L 365 380"></path>
+                    </g>
+                    <g stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" fill="none">
+                      <path d="M 0 110 L 520 110"></path><path d="M 0 265 L 520 265"></path>
+                      <path d="M 145 0 L 145 380"></path><path d="M 365 0 L 365 380"></path>
+                    </g>
+                    <path d="M 85 310 L 145 310 L 145 265 L 365 265 L 365 110 L 430 110" fill="none" stroke="#2563EB" stroke-width="8" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M 85 310 L 145 310 L 145 265 L 365 265 L 365 110 L 430 110" fill="none" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="route-dash"></path>
+                    <g>
+                      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M 85 310 L 145 310 L 145 265 L 365 265 L 365 110 L 430 110"></animateMotion>
+                      <circle r="14" fill="#00F0FF" opacity="0.28"></circle>
+                      <rect x="-10" y="-6" width="20" height="12" rx="4" fill="#00F0FF" stroke="#050A18" stroke-width="2"></rect>
+                    </g>
+                  </svg>
+
+                  <!-- 3D Extruded Buildings -->
+                  <div class="bldg" style="left: 34px; top: 28px; width: 78px; height: 58px; --h: 64px;" aria-hidden="true"><div class="bldg-face bldg-front"></div><div class="bldg-face bldg-side"></div><div class="bldg-face bldg-top"></div></div>
+                  <div class="bldg" style="left: 185px; top: 26px; width: 135px; height: 60px; --h: 88px;" aria-hidden="true"><div class="bldg-face bldg-front"></div><div class="bldg-face bldg-side"></div><div class="bldg-face bldg-top"></div></div>
+                  <div class="bldg" style="left: 185px; top: 145px; width: 68px; height: 84px; --h: 112px;" aria-hidden="true"><div class="bldg-face bldg-front"></div><div class="bldg-face bldg-side"></div><div class="bldg-face bldg-top"></div></div>
+                  <div class="bldg" style="left: 274px; top: 150px; width: 64px; height: 78px; --h: 54px;" aria-hidden="true"><div class="bldg-face bldg-front"></div><div class="bldg-face bldg-side"></div><div class="bldg-face bldg-top"></div></div>
+                  <div class="bldg" style="left: 405px; top: 155px; width: 82px; height: 74px; --h: 76px;" aria-hidden="true"><div class="bldg-face bldg-front"></div><div class="bldg-face bldg-side"></div><div class="bldg-face bldg-top"></div></div>
+                  <div class="bldg" style="left: 190px; top: 292px; width: 130px; height: 56px; --h: 48px;" aria-hidden="true"><div class="bldg-face bldg-front"></div><div class="bldg-face bldg-side"></div><div class="bldg-face bldg-top"></div></div>
+
+                  <!-- Generic Role Beacons (No People Names) -->
+                  <button type="button" data-worker="pro1" class="worker-beacon z-30 absolute flex items-center gap-1.5 rounded-full border border-neon-cyan bg-dark-surface-container-lowest px-2.5 py-1 text-dark-on-surface shadow-xl" style="left: 55px; top: 294px; transform: translateZ(56px) rotateX(-38deg);">
+                    <span class="relative flex h-2.5 w-2.5"><span class="beacon-ring absolute inset-0 rounded-full bg-success"></span><span class="relative h-2.5 w-2.5 rounded-full bg-success"></span></span>
+                    <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Verified Electrician</span>
+                  </button>
+                  <button type="button" data-worker="pro2" class="worker-beacon absolute flex items-center gap-1.5 rounded-full border border-dark-primary bg-dark-surface-container-lowest px-2.5 py-1 text-dark-on-surface shadow-xl" style="left: 300px; top: 38px; transform: translateZ(96px) rotateX(-38deg);">
+                    <span class="h-2.5 w-2.5 rounded-full bg-success"></span>
+                    <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Nearby Plumber</span>
+                  </button>
+                  <button type="button" data-worker="pro3" class="worker-beacon absolute flex items-center gap-1.5 rounded-full border border-warning bg-dark-surface-container-lowest px-2.5 py-1 text-dark-on-surface shadow-xl" style="left: 378px; top: 278px; transform: translateZ(64px) rotateX(-38deg);">
+                    <span class="h-2.5 w-2.5 rounded-full bg-warning"></span>
+                    <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Cleaning Unit 03</span>
+                  </button>
+                  <div class="absolute flex items-center gap-1.5 rounded-full border border-neon-cyan bg-electric-blue px-3 py-1 text-dark-on-primary-container shadow-2xl" style="left: 396px; top: 92px; transform: translateZ(74px) rotateX(-38deg);">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">home_pin</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Destination Pin</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating 3D Telemetry HUD -->
+              <div class="animate-float absolute bottom-3 left-3 z-20 max-w-xs rounded-lg border border-neon-cyan/50 bg-dark-surface-container/90 p-gutter-md shadow-2xl backdrop-blur-xl">
+                <div class="flex items-center justify-between gap-gutter-md mb-1.5">
+                  <span id="hud-name" class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Professional 01 • 4.9 ★</span>
+                  <span class="rounded-full bg-success-container px-2 py-0.5 font-label text-label-md text-on-success-container" data-design-text-token="label-md">En Route</span>
+                </div>
+                <p id="hud-role" class="font-body text-body-sm text-dark-on-surface-variant mb-2" data-design-text-token="body-sm">Verified Electrician • 1.2 km away</p>
+                <div class="flex items-center justify-between gap-gutter-md border-t border-dark-outline-variant pt-2 font-mono text-mono-md tabular-nums">
+                  <span id="hud-eta" class="text-neon-cyan" data-design-text-token="mono-md">ETA 06:00</span>
+                  <span id="hud-rate" class="text-dark-on-surface" data-design-text-token="mono-md">₹650 UPI</span>
+                </div>
+              </div>
+
+              <div class="hidden sm:flex absolute right-3 top-3 z-20 items-center gap-gutter-sm rounded-lg border border-neon-cyan/40 bg-dark-surface-container/90 px-gutter-md py-2 shadow-xl backdrop-blur-xl">
+                <span class="material-symbols-outlined text-neon-cyan" aria-hidden="true">key</span>
+                <div>
+                  <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Start Code</span>
+                  <span class="block font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">WC-4829</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D SERVICE CATEGORIES WITH CUSTOM 3D OBJECTS -->
+      <section id="categories" class="mx-auto max-w-7xl px-gutter-md py-section sm:px-gutter-lg">
+        <div class="mb-gutter-xl flex flex-col justify-between gap-gutter-md sm:flex-row sm:items-end">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d mb-gutter-xs" data-design-text-token="headline-lg">3D Trade Objects</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">Select a dimensional trade module to filter live professionals on the spatial grid.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+          <!-- 1. Electrician: 3D Lightning Bolt & Voltage Ring -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="elec3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00F0FF"></stop><stop offset="100%" stop-color="#2563EB"></stop></linearGradient>
+                </defs>
+                <ellipse cx="32" cy="52" rx="20" ry="6" fill="#00F0FF" opacity="0.2"></ellipse>
+                <circle cx="32" cy="30" r="22" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"></circle>
+                <polygon points="36,8 18,34 30,34 26,54 46,26 34,26" fill="#002682" transform="translate(2,3)"></polygon>
+                <polygon points="36,8 18,34 30,34 26,54 46,26 34,26" fill="url(#elec3d)" stroke="#BAE6FD" stroke-width="1.5"></polygon>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">42 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Electrician</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Wiring, switchboards, fans, and inverter setups.</p>
+            </div>
+          </a>
+
+          <!-- 2. Plumber: Metallic 3D Pipe & Water Droplet -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pipe3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBD5E1"></stop><stop offset="50%" stop-color="#64748B"></stop><stop offset="100%" stop-color="#1E293B"></stop></linearGradient>
+                  <linearGradient id="drop3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00F0FF"></stop><stop offset="100%" stop-color="#1D4ED8"></stop></linearGradient>
+                </defs>
+                <path d="M12 22 H34 Q42 22 42 30 V38" fill="none" stroke="url(#pipe3d)" stroke-width="12" stroke-linecap="round"></path>
+                <rect x="8" y="14" width="8" height="16" rx="2" fill="#94A3B8"></rect>
+                <path d="M42 40 C42 40 50 49 50 53 A8 8 0 0 1 34 53 C34 49 42 40 42 40 Z" fill="url(#drop3d)" stroke="#BAE6FD" stroke-width="1.2"></path>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">38 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Plumber</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Leaks, taps, water pumps, and bathroom fittings.</p>
+            </div>
+          </a>
+
+          <!-- 3. Carpenter: 3D Hammer & Wood Block -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <polygon points="10,44 32,36 54,44 32,52" fill="#7C2D12" stroke="#FB923C" stroke-width="1"></polygon>
+                <polygon points="10,44 32,52 32,58 10,50" fill="#431407"></polygon>
+                <polygon points="54,44 32,52 32,58 54,50" fill="#9A3412"></polygon>
+                <rect x="29" y="18" width="6" height="24" rx="2" fill="#CBD5E1" transform="rotate(-25 32 30)"></rect>
+                <rect x="18" y="12" width="22" height="10" rx="3" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.2" transform="rotate(-25 29 17)"></rect>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">29 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Carpenter</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Doors, wardrobes, hinges, and furniture repair.</p>
+            </div>
+          </a>
+
+          <!-- 4. Painter: 3D Paintbrush & Paint Wave -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <path d="M12 48 Q24 38 36 48 T54 46" fill="none" stroke="#A78BFA" stroke-width="6" stroke-linecap="round"></path>
+                <rect x="26" y="10" width="18" height="14" rx="3" fill="#00F0FF" transform="rotate(25 35 17)"></rect>
+                <rect x="26" y="22" width="18" height="5" fill="#CBD5E1" transform="rotate(25 35 24)"></rect>
+                <rect x="30" y="27" width="6" height="18" rx="3" fill="#2563EB" transform="rotate(25 33 36)"></rect>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">19 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Painter</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Interior walls, waterproofing, and texture coats.</p>
+            </div>
+          </a>
+
+          <!-- 5. Mechanic: Metallic 3D Gear -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <circle cx="33" cy="34" r="18" fill="#1E293B" stroke="#475569" stroke-width="6" stroke-dasharray="7 5"></circle>
+                <circle cx="31" cy="31" r="18" fill="#334155" stroke="#CBD5E1" stroke-width="6" stroke-dasharray="7 5"></circle>
+                <circle cx="31" cy="31" r="7" fill="#050A18" stroke="#00F0FF" stroke-width="2"></circle>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">24 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Mechanic</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Car &amp; bike diagnostics, battery, and roadside help.</p>
+            </div>
+          </a>
+
+          <!-- 6. Cleaner: 3D Orbital Cleaning Unit -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <ellipse cx="32" cy="46" rx="20" ry="8" fill="#1D4ED8" stroke="#00F0FF" stroke-width="2"></ellipse>
+                <ellipse cx="32" cy="42" rx="14" ry="5" fill="#38BDF8"></ellipse>
+                <rect x="29" y="14" width="6" height="28" rx="3" fill="#CBD5E1"></rect>
+                <circle cx="18" cy="22" r="3" fill="#00F0FF"></circle><circle cx="46" cy="18" r="4" fill="#A78BFA"></circle>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">51 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Cleaning Pro</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Home, kitchen, sofa, and deep sanitization.</p>
+            </div>
+          </a>
+
+          <!-- 7. Technician: Futuristic 3D Circuit Symbol -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <svg viewBox="0 0 64 64" class="h-14 w-14 drop-shadow-lg" aria-hidden="true">
+                <rect x="18" y="18" width="28" height="28" rx="6" fill="#111C38" stroke="#00F0FF" stroke-width="2"></rect>
+                <rect x="25" y="25" width="14" height="14" rx="3" fill="#2563EB" stroke="#BAE6FD" stroke-width="1.5"></rect>
+                <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round">
+                  <line x1="26" y1="10" x2="26" y2="18"></line><line x1="38" y1="10" x2="38" y2="18"></line>
+                  <line x1="26" y1="46" x2="26" y2="54"></line><line x1="38" y1="46" x2="38" y2="54"></line>
+                  <line x1="10" y1="26" x2="18" y2="26"></line><line x1="10" y1="38" x2="18" y2="38"></line>
+                  <line x1="46" y1="26" x2="54" y2="26"></line><line x1="46" y1="38" x2="54" y2="38"></line>
+                </g>
+              </svg>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 font-label text-label-md text-on-success-container tabular-nums" data-design-text-token="label-md">33 online</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Technician</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">AC servicing, smart appliances, CCTV, and solar.</p>
+            </div>
+          </a>
+
+          <!-- 8. All Trades Portal -->
+          <a href="#discovery" class="panel-3d flex h-full flex-col justify-between rounded-xl border border-violet-glow/40 bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+            <div class="mb-gutter-md flex items-center justify-between">
+              <span class="grid h-14 w-14 place-items-center rounded-xl border border-violet-glow/50 bg-violet-accent/25 text-violet-glow">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+              </span>
+              <span class="rounded-full bg-dark-secondary-container px-2.5 py-0.5 font-label text-label-md text-dark-on-secondary-container tabular-nums" data-design-text-token="label-md">22 trades</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Explore All Units</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Open the full 3D marketplace &amp; live radar.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- DEEP 3D GLASS WORKER CARDS (Abstract 3D Avatars + Generic Labels) -->
+      <section id="discovery" class="border-y border-dark-outline-variant bg-dark-surface-container-low/80 py-section">
+        <div class="mx-auto max-w-7xl px-gutter-md sm:px-gutter-lg">
+          <div class="mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d mb-gutter-xs" data-design-text-token="headline-lg">Verified 3D Worker Nodes</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Identity-checked professionals represented by holographic trade nodes—zero personal data exposed before booking.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+            <!-- Node 01 -->
+            <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-neon-cyan/35 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+              <div>
+                <div class="mb-gutter-md flex items-start justify-between">
+                  <!-- Abstract 3D Holographic Avatar -->
+                  <div class="relative grid h-16 w-16 place-items-center rounded-xl border border-neon-cyan/60 bg-dark-surface-container-lowest shadow-inner">
+                    <span class="material-symbols-outlined text-headline-lg text-neon-cyan" aria-hidden="true">bolt</span>
+                    <span class="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-dark-surface-container bg-success" aria-label="Online"></span>
+                  </div>
+                  <span class="rounded-full bg-success-container px-2.5 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Available</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Professional 01</h3>
+                  <span class="material-symbols-outlined text-neon-cyan text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified">verified</span>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">Verified Electrician • 8 yrs exp</p>
+                <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+                  <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-on-surface">
+                    <span class="material-symbols-outlined text-warning text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg">4.9 (142)</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹650/visit</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+                <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Inspect</button>
+                <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue px-gutter-sm py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+              </footer>
+            </article>
+
+            <!-- Node 02 -->
+            <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-neon-cyan/35 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+              <div>
+                <div class="mb-gutter-md flex items-start justify-between">
+                  <div class="relative grid h-16 w-16 place-items-center rounded-xl border border-cyan-glow/60 bg-dark-surface-container-lowest shadow-inner">
+                    <span class="material-symbols-outlined text-headline-lg text-cyan-glow" aria-hidden="true">plumbing</span>
+                    <span class="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-dark-surface-container bg-success" aria-label="Online"></span>
+                  </div>
+                  <span class="rounded-full bg-success-container px-2.5 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Available</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Professional 02</h3>
+                  <span class="material-symbols-outlined text-neon-cyan text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified">verified</span>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">Verified Plumber • 9 yrs exp</p>
+                <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+                  <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-on-surface">
+                    <span class="material-symbols-outlined text-warning text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg">4.8 (214)</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹700/visit</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+                <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Inspect</button>
+                <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue px-gutter-sm py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+              </footer>
+            </article>
+
+            <!-- Node 03 -->
+            <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-violet-glow/35 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+              <div>
+                <div class="mb-gutter-md flex items-start justify-between">
+                  <div class="relative grid h-16 w-16 place-items-center rounded-xl border border-violet-glow/60 bg-dark-surface-container-lowest shadow-inner">
+                    <span class="material-symbols-outlined text-headline-lg text-violet-glow" aria-hidden="true">cleaning_services</span>
+                    <span class="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-dark-surface-container bg-success" aria-label="Online"></span>
+                  </div>
+                  <span class="rounded-full bg-success-container px-2.5 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Available</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Nearby Technician</h3>
+                  <span class="material-symbols-outlined text-neon-cyan text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified">verified</span>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">Deep Cleaning Unit • 5 yrs exp</p>
+                <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+                  <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-on-surface">
+                    <span class="material-symbols-outlined text-warning text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg">4.9 (98)</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹550/visit</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+                <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Inspect</button>
+                <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue px-gutter-sm py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+              </footer>
+            </article>
+
+            <!-- Node 04 -->
+            <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-warning/40 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+              <div>
+                <div class="mb-gutter-md flex items-start justify-between">
+                  <div class="relative grid h-16 w-16 place-items-center rounded-xl border border-warning/60 bg-dark-surface-container-lowest shadow-inner">
+                    <span class="material-symbols-outlined text-headline-lg text-metallic-silver" aria-hidden="true">carpenter</span>
+                    <span class="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-dark-surface-container bg-warning" aria-label="In Job"></span>
+                  </div>
+                  <span class="rounded-full bg-warning-container px-2.5 py-1 font-label text-label-md text-on-warning-container" data-design-text-token="label-md">In Job</span>
+                </div>
+                <div class="flex items-center gap-1.5 mb-1">
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Available Worker 04</h3>
+                  <span class="material-symbols-outlined text-neon-cyan text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified">verified</span>
+                </div>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">Master Carpenter • 12 yrs exp</p>
+                <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+                  <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-on-surface">
+                    <span class="material-symbols-outlined text-warning text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg">4.9 (176)</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹800/visit</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+                <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-sm py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Inspect</button>
+                <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue px-gutter-sm py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYERED 3D COMMAND CENTER & HOLOGRAPHIC BOOKING/MESSAGING -->
+      <section id="dashboards" class="mx-auto max-w-7xl px-gutter-md py-section sm:px-gutter-lg">
+        <div class="mb-gutter-xl flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d mb-gutter-xs" data-design-text-token="headline-lg">3D Control Environment</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Holographic booking control, live code verification, and floating glass communication.</p>
+          </div>
+          <div class="inline-flex gap-gutter-sm" role="tablist" aria-label="Control Mode">
+            <button type="button" role="tab" aria-selected="true" data-dash-tab="customer" class="dash-tab btn-3d-primary rounded-md bg-electric-blue px-gutter-md py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Customer Console</button>
+            <button type="button" role="tab" aria-selected="false" data-dash-tab="worker" class="dash-tab btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Worker Console</button>
+          </div>
+        </div>
+
+        <div id="panel-customer" class="panel-3d grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 rounded-xl border border-neon-cyan/40 bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Active Dispatch #WC-9042</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Switchboard Inspection • Verified Electrician (Professional 01)</p>
+              </div>
+              <span class="rounded-full bg-warning-container px-3 py-1 font-label text-label-md text-on-warning-container" data-design-text-token="label-md">En Route</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <div class="rounded-lg border border-success/50 bg-success-container/40 p-gutter-sm">
+                <span class="block font-label text-label-md text-on-success-container" data-design-text-token="label-md">1. Agreed</span>
+                <span class="block font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₹650</span>
+              </div>
+              <div class="rounded-lg border border-neon-cyan/50 bg-dark-surface-container-high p-gutter-sm">
+                <span class="block font-label text-label-md text-neon-cyan" data-design-text-token="label-md">2. Live GPS</span>
+                <span class="block font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">6 min</span>
+              </div>
+              <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-gutter-sm">
+                <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">3. Start Code</span>
+                <span class="block font-mono text-mono-md text-neon-cyan tabular-nums" data-design-text-token="mono-md">WC-4829</span>
+              </div>
+              <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-gutter-sm">
+                <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">4. Settlement</span>
+                <span class="block font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Cash / UPI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-neon-cyan/30 bg-dark-surface-container-lowest/90 p-gutter-md">
+            <div class="mb-gutter-md flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+              <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Glass Comms Channel</span>
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">Encrypted</span>
+            </div>
+            <div class="flex flex-col gap-gutter-sm mb-gutter-md">
+              <div class="self-start rounded-lg border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 max-w-xs">
+                <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">MCB relay replacement confirmed at ₹650 total.</p>
+              </div>
+              <div class="self-end rounded-lg bg-electric-blue px-gutter-md py-2 max-w-xs">
+                <p class="font-body text-body-sm text-dark-on-primary-container" data-design-text-token="body-sm">Confirmed. Live pin shared. Start code: WC-4829.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <input type="text" placeholder="Transmit message or rate..." aria-label="Chat message" class="flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container px-gutter-sm py-2 font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant">
+              <button type="button" class="btn-3d-primary rounded-md bg-electric-blue px-gutter-md py-2 font-label text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-worker" class="hidden panel-3d grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 rounded-xl border border-neon-cyan/40 bg-dark-surface-container/85 p-gutter-lg backdrop-blur-xl">
+          <div class="lg:col-span-4 flex flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-md">
+            <div>
+              <div class="flex items-center justify-between mb-gutter-md">
+                <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Grid Status</span>
+                <span class="rounded-full bg-success-container px-3 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Online &amp; Broadcasting</span>
+              </div>
+              <span class="block font-display text-display-md-mobile text-neon-cyan stat-3d tabular-nums mb-1" data-design-text-token="display-md">₹18,450</span>
+              <span class="block font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Direct Cash/UPI Earnings (30d)</span>
+            </div>
+            <div class="mt-gutter-md pt-gutter-md border-t border-dark-outline-variant flex items-center justify-between font-body text-body-sm">
+              <span class="text-dark-on-surface-variant" data-design-text-token="body-sm">Platform Fee Balance</span>
+              <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">₹240</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col justify-between rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Incoming Dispatch • Sector 4</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Client Unit #402 • Proposed ₹650 • 1.2 km</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="btn-3d-secondary rounded-md border border-dark-error px-gutter-md py-2 font-label text-label-lg text-dark-error" data-design-text-token="label-lg">Decline</button>
+                <button type="button" class="btn-3d-primary rounded-md bg-electric-blue px-gutter-md py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Accept &amp; Route</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+              <div class="rounded-md bg-dark-surface-container p-gutter-sm">
+                <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Start Code</span>
+                <span class="block font-mono text-mono-md text-neon-cyan tabular-nums" data-design-text-token="mono-md">4-Digit Entry</span>
+              </div>
+              <div class="rounded-md bg-dark-surface-container p-gutter-sm">
+                <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Completion</span>
+                <span class="block font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Photo + End Code</span>
+              </div>
+              <div class="rounded-md bg-dark-surface-container p-gutter-sm">
+                <span class="block font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Settlement</span>
+                <span class="block font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Confirm Cash / UPI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROTOCOL / HOW IT WORKS -->
+      <section id="how-it-works" class="border-t border-dark-outline-variant bg-dark-surface-container-low/70 py-section">
+        <div class="mx-auto max-w-7xl px-gutter-md sm:px-gutter-lg">
+          <div class="mb-gutter-xl text-center">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-3d mb-gutter-xs" data-design-text-token="headline-lg">3D Dispatch Protocol</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-2xl mx-auto" data-design-text-token="body-md">Zero middleman payment lockups—direct cash or UPI settlement backed by dual verification codes.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3">
+            <div class="panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container p-gutter-lg">
+              <span class="mb-gutter-md grid h-11 w-11 place-items-center rounded-md bg-electric-blue text-dark-on-primary-container shadow-lg"><span class="material-symbols-outlined" aria-hidden="true">explore</span></span>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-gutter-xs" data-design-text-token="title-lg">Locate &amp; Negotiate</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Select a verified trade node on the 3D city grid, share issue photos, and agree on the upfront rate.</p>
+            </div>
+            <div class="panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container p-gutter-lg">
+              <span class="mb-gutter-md grid h-11 w-11 place-items-center rounded-md bg-electric-blue text-dark-on-primary-container shadow-lg"><span class="material-symbols-outlined" aria-hidden="true">pin</span></span>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-gutter-xs" data-design-text-token="title-lg">Track Live &amp; Start Code</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Follow real-time vehicle telemetry and share your 4-digit start code upon arrival.</p>
+            </div>
+            <div class="panel-3d rounded-xl border border-dark-outline-variant bg-dark-surface-container p-gutter-lg">
+              <span class="mb-gutter-md grid h-11 w-11 place-items-center rounded-md bg-electric-blue text-dark-on-primary-container shadow-lg"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span></span>
+              <h3 class="font-title text-title-lg text-dark-on-surface mb-gutter-xs" data-design-text-token="title-lg">End Code &amp; Direct Pay</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Inspect completion proof, verify the end code, and settle directly via cash or UPI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Futuristic Dimensional Footer -->
+    <footer class="relative z-10 border-t border-neon-cyan/30 bg-dark-surface-container-lowest py-gutter-xl">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-gutter-md px-gutter-md sm:flex-row sm:px-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="grid h-9 w-9 place-items-center rounded-md border border-neon-cyan/50 bg-electric-blue text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface text-3d" data-design-text-token="headline-sm">WorkerConnect</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-dark-on-surface-variant">
+          <a href="#privacy" class="hover:text-neon-cyan" data-design-text-token="body-sm">Privacy Policy</a>
+          <a href="#terms" class="hover:text-neon-cyan" data-design-text-token="body-sm">Terms &amp; Conditions</a>
+          <a href="#delete-account" class="hover:text-neon-cyan" data-design-text-token="body-sm">Account Deletion</a>
+        </div>
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 WorkerConnect 3D Platform</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (menuBtn && menu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var plane = document.getElementById('city-plane');
+      var camBtns = document.querySelectorAll('.cam-btn');
+      camBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          camBtns.forEach(function (b) {
+            b.classList.remove('btn-3d-primary', 'bg-electric-blue', 'text-dark-on-primary-container');
+            b.classList.add('btn-3d-secondary', 'border', 'border-dark-outline-variant', 'bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.classList.add('btn-3d-primary', 'bg-electric-blue', 'text-dark-on-primary-container');
+          btn.classList.remove('btn-3d-secondary', 'border', 'border-dark-outline-variant', 'bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          if (!plane) return;
+          plane.classList.remove('cam-top', 'cam-follow');
+          var mode = btn.getAttribute('data-cam');
+          if (mode === 'top') plane.classList.add('cam-top');
+          if (mode === 'follow') plane.classList.add('cam-follow');
+        });
+      });
+
+      var workers = {
+        pro1: { name: 'Professional 01 • 4.9 ★', role: 'Verified Electrician • 1.2 km away', eta: 'ETA 06:00', rate: '₹650 UPI' },
+        pro2: { name: 'Professional 02 • 4.8 ★', role: 'Verified Plumber • 2.1 km away', eta: 'ETA 09:30', rate: '₹700 Cash' },
+        pro3: { name: 'Cleaning Unit 03 • 4.9 ★', role: 'Deep Cleaning Pro • 0.8 km away', eta: 'ETA 04:15', rate: '₹550 UPI' }
+      };
+      document.querySelectorAll('.worker-beacon').forEach(function (beacon) {
+        beacon.addEventListener('click', function () {
+          var w = workers[beacon.getAttribute('data-worker')];
+          if (!w) return;
+          document.getElementById('hud-name').textContent = w.name;
+          document.getElementById('hud-role').textContent = w.role;
+          document.getElementById('hud-eta').textContent = w.eta;
+          document.getElementById('hud-rate').textContent = w.rate;
+        });
+      });
+
+      var tabs = document.querySelectorAll('.dash-tab');
+      var panelCustomer = document.getElementById('panel-customer');
+      var panelWorker = document.getElementById('panel-worker');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('btn-3d-primary', 'bg-electric-blue', 'text-dark-on-primary-container');
+            t.classList.add('btn-3d-secondary', 'border', 'border-dark-outline-variant', 'bg-dark-surface-container-high', 'text-dark-on-surface');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('btn-3d-primary', 'bg-electric-blue', 'text-dark-on-primary-container');
+          tab.classList.remove('btn-3d-secondary', 'border', 'border-dark-outline-variant', 'bg-dark-surface-container-high', 'text-dark-on-surface');
+          if (tab.getAttribute('data-dash-tab') === 'worker') {
+            panelCustomer.classList.add('hidden');
+            panelWorker.classList.remove('hidden');
+          } else {
+            panelWorker.classList.add('hidden');
+            panelCustomer.classList.remove('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

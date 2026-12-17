@@ -66,11 +66,11 @@ export default function LiveRadar({ worker, customer, name }) {
         }}
       >
         <svg viewBox={`${-VIEW / 2} ${-VIEW / 2} ${VIEW} ${VIEW}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <circle r="104" fill="#1a1608" opacity="0.55" />
+          <circle r="104" fill="#0C152B" opacity="0.55" />
           {[33, 66, 100].map((r) => (
-            <circle key={r} r={r} fill="none" stroke="#d4af37" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="3 4" />
+            <circle key={r} r={r} fill="none" stroke="#00F0FF" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="3 4" />
           ))}
-          <path d="M-104 0H104M0 -104V104" stroke="#d4af37" strokeOpacity="0.2" strokeWidth="1" />
+          <path d="M-104 0H104M0 -104V104" stroke="#00F0FF" strokeOpacity="0.2" strokeWidth="1" />
         </svg>
 
         {/* customer's spot: pulsing ring on the floor */}
@@ -110,10 +110,10 @@ export default function LiveRadar({ worker, customer, name }) {
           className="flex flex-col items-center justify-end"
           style={standing(x, y, { transition: move })}
         >
-          <span className="mb-1 max-w-full truncate rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold text-[#0a0a0a]">
+          <span className="mb-1 max-w-full truncate rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold text-[#050A18]">
             {name}
           </span>
-          <span className="tile3d grid h-9 w-9 place-items-center rounded-full border-[3px] border-white bg-gold-500 text-[#0a0a0a]">
+          <span className="tile3d grid h-9 w-9 place-items-center rounded-full border-[3px] border-white bg-gold-500 text-[#050A18]">
             <FaCar aria-hidden="true" />
           </span>
           <span className="h-2 w-0.5 bg-white" />

@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaCommentDots, FaMicrophone, FaPaperPlane, FaRobot, FaTimes } from "react-icons/fa";
+import { FaCommentDots, FaPaperPlane, FaRobot, FaTimes } from "react-icons/fa";
+import { httpsCallable } from "firebase/functions";
 
 import MentorForm from "./MentorForm";
-import RichText from "./RichText";
 import { useAuth } from "../../context/AuthContext";
-import { FALLBACK, findTopic, starterActions } from "../../utils/supportKnowledge";
-import { buildSiteContext, identityAnswer, isIdentityQuestion, parseCommand } from "../../utils/axiCommands";
+import { functions } from "../../services/firebase";
 
 let nextId = 1;
 const msg = (from, text, actions = []) => ({ id: nextId++, from, text, actions });
@@ -28,30 +27,19 @@ export default function ChatWidget() {
 
   const endRef = useRef(null);
   const inputRef = useRef(null);
-  const lastProvider = useRef(null);
-  const askRef = useRef(null);
-  const recogRef = useRef(null);
-  const [listening, setListening] = useState(false);
-  const SpeechRec = typeof window !== "undefined" ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 
   // First time it opens, say hello with starter questions for this kind of user.
-  const greeting = () => [
-    msg(
-      "bot",
-      `Hi${greetName}! I'm Axi, your free AI assistant. Ask me anything: science, maths, coding, writing, study help, travel, everyday questions, or help with WorkerConnect. You can also say things like \"open notifications\", \"open invoices\" or \"go to dashboard\". What would you like to know?`,
-      []
-    ),
-  ];
-
   const openChat = () => {
-    if (messages.length === 0) setMessages(greeting());
+    if (messages.length === 0) {
+      setMessages([
+        msg(
+          "bot",
+          `Hi${greetName}! I'm Axi, your AI assistant. Ask me about WorkerConnect or general topics like science, technology, learning, travel and everyday questions. What would you like to know?`,
+          []
+        ),
+      ]);
+    }
     setOpen(true);
-  };
-
-  const newChat = () => {
-    setMessages(greeting());
-    setText("");
-    setTyping(false);
   };
 
   useEffect(() => {
@@ -72,98 +60,28 @@ export default function ChatWidget() {
   const ask = async (label) => {
     const nextMessages = [...messages, msg("user", label)];
     setMessages(nextMessages);
-
-    // 1) Page commands: "open invoices", "go to dashboard"...
-    const command = parseCommand(label, { user, role });
-    if (command) {
-      setMessages((current) => [...current, msg("bot", command.reply)]);
-      if (command.mentor) setTab("mentor");
-      else {
-        setOpen(false);
-        navigate(command.to);
-      }
-      return;
-    }
-
     setTyping(true);
     try {
-      const apiUrl = import.meta.env.VITE_AXI_API_URL;
-      // 2) "Which AI are you using?"
-      if (isIdentityQuestion(label)) {
-        let provider = lastProvider.current;
-        if (!provider && apiUrl) {
-          try {
-            const health = await fetch(`${apiUrl.replace(/\/+$/, "")}/health`).then((r) => r.json());
-            provider = health?.providers?.[0] || null;
-          } catch {
-            /* the generic answer is fine */
-          }
-        }
-        setMessages((current) => [...current, msg("bot", identityAnswer(provider))]);
-        return;
-      }
-      if (!apiUrl) {
-        throw new Error("Axi is not configured yet. The site owner must add VITE_AXI_API_URL and redeploy the website.");
-      }
-      const history = nextMessages
-        .filter((item, index) => !(index === 0 && item.from === "bot"))
-        .slice(-12)
-        .map((item) => ({
-          role: item.from === "user" ? "user" : "model",
-          text: item.text,
-        }));
-      const response = await fetch(`${apiUrl.replace(/\/+$/, "")}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, role: appRole || "visitor", context: buildSiteContext(role, firstName) }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Axi is temporarily unavailable. Please try again.");
-      if (result.provider) lastProvider.current = result.provider;
-      const answer = result.answer;
+      const axiChat = httpsCallable(functions, "axiChat");
+      const history = nextMessages.filter((item, index) => !(index === 0 && item.from === "bot")).slice(-12).map((item) => ({
+        role: item.from === "user" ? "user" : "model",
+        text: item.text,
+      }));
+      const result = await axiChat({ messages: history, role: appRole || "visitor" });
+      const answer = result.data?.answer;
       if (typeof answer !== "string" || !answer.trim()) throw new Error("Axi returned an empty answer.");
       setMessages((current) => [...current, msg("bot", answer.trim())]);
     } catch (error) {
       console.error("Axi request failed:", error);
-      // AI service unreachable: still answer WorkerConnect questions from the built-in help.
-      const topic = findTopic(label, appRole);
-      if (topic) {
-        setMessages((current) => [...current, msg("bot", topic.answer.replace(/\{name\}/g, greetName), topic.actions || [])]);
-      } else {
-        setMessages((current) => [
-          ...current,
-          msg("bot", `${error.message || "I couldn't reach the AI service just now."}\n\n${FALLBACK.answer}`, starterActions(appRole)),
-        ]);
-      }
+      const detail = error.code === "functions/not-found"
+        ? "Axi's AI service has not been deployed yet. The site owner must deploy the Firebase Function and configure the Gemini API secret."
+        : error.code === "functions/failed-precondition"
+          ? "Axi's AI service needs its Gemini API secret configured by the site owner."
+          : "I couldn't reach the AI service just now. Please try again in a moment.";
+      setMessages((current) => [...current, msg("bot", detail)]);
     } finally {
       setTyping(false);
     }
-  };
-
-  askRef.current = ask;
-
-  const toggleVoice = () => {
-    if (!SpeechRec || typing) return;
-    if (listening) {
-      recogRef.current?.stop();
-      return;
-    }
-    const recognition = new SpeechRec();
-    recognition.lang = navigator.language || "en-IN";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-    recognition.onresult = (e) => {
-      const spoken = e.results?.[0]?.[0]?.transcript?.trim();
-      if (spoken) {
-        setText("");
-        void askRef.current(spoken);
-      }
-    };
-    recognition.onerror = () => setListening(false);
-    recognition.onend = () => setListening(false);
-    recogRef.current = recognition;
-    setListening(true);
-    recognition.start();
   };
 
   const submit = (e) => {
@@ -205,21 +123,13 @@ export default function ChatWidget() {
           <header className="relative overflow-hidden bg-lagoon-800 p-4 text-white">
             <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-gold-400/90" />
             <div className="relative flex items-center gap-3">
-              <span className="tile3d grid h-11 w-11 place-items-center rounded-2xl bg-gold-400 text-xl text-[#0a0a0a]">
+              <span className="tile3d grid h-11 w-11 place-items-center rounded-2xl bg-gold-400 text-xl text-[#050A18]">
                 <FaRobot aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-display text-lg font-extrabold leading-tight">Axi AI Assistant</p>
                 <p className="text-xs text-lagoon-100">General AI assistant · WorkerConnect help</p>
               </div>
-              <button
-                onClick={newChat}
-                aria-label="Start a new chat"
-                title="New chat"
-                className="grid h-10 w-10 place-items-center rounded-lg text-xs font-bold hover:bg-lagoon-700"
-              >
-                New
-              </button>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close help"
@@ -256,15 +166,15 @@ export default function ChatWidget() {
                 {messages.map((m) => (
                   <div key={m.id} className={m.from === "user" ? "flex justify-end" : "flex justify-start"}>
                     <div className="max-w-[88%]">
-                      <div
-                        className={`rounded-2xl px-4 py-2.5 text-[0.93rem] leading-relaxed ${
+                      <p
+                        className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-[0.93rem] leading-relaxed ${
                           m.from === "user"
-                            ? "whitespace-pre-line rounded-br-md bg-lagoon-700 text-white"
+                            ? "rounded-br-md bg-lagoon-700 text-white"
                             : "rounded-bl-md bg-white text-ink shadow-lift"
                         }`}
                       >
-                        {m.from === "user" ? m.text : <RichText text={m.text} />}
-                      </div>
+                        {m.text}
+                      </p>
 
                       {m.actions.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-2">
@@ -304,23 +214,11 @@ export default function ChatWidget() {
                   ref={inputRef}
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder={listening ? "Listening…" : "Ask anything, or say \"open invoices\""}
+                  placeholder="Ask Axi anything…"
                   aria-label="Type your question"
                   className="field"
-                  maxLength={2000}
+                  maxLength={300}
                 />
-                {SpeechRec && (
-                  <button
-                    type="button"
-                    onClick={toggleVoice}
-                    disabled={typing}
-                    className={`btn ${listening ? "btn-gold" : "btn-soft"}`}
-                    aria-label={listening ? "Stop listening" : "Speak to Axi"}
-                    title={listening ? "Stop listening" : "Speak to Axi"}
-                  >
-                    <FaMicrophone aria-hidden="true" />
-                  </button>
-                )}
                 <button type="submit" disabled={!text.trim() || typing} className="btn btn-primary" aria-label="Send">
                   <FaPaperPlane aria-hidden="true" />
                 </button>

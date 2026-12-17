@@ -19,13 +19,13 @@ const MAP_STYLES = [
   { featureType: "transit", stylers: [{ visibility: "off" }] },
   { elementType: "geometry", stylers: [{ color: "#0b0b0b" }] },
   { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#121212" }] },
-  { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#4a3c18" }] },
+  { featureType: "administrative", elementType: "geometry.stroke", stylers: [{ color: "#1E3A5F" }] },
   { featureType: "road", elementType: "geometry", stylers: [{ color: "#2a2412" }] },
   { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#1a160a" }] },
   { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#8a6d1f" }] },
-  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#4a3c18" }] },
+  { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#1E3A5F" }] },
   { featureType: "water", elementType: "geometry", stylers: [{ color: "#000000" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#d4af37" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#00F0FF" }] },
   { elementType: "labels.text.stroke", stylers: [{ color: "#000000" }] },
 ];
 

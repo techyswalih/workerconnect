@@ -59,6 +59,7 @@ function WorkerExplorer({
   initialQuery = "",
   onRouteInfo,
   rebook = null,
+  showMap = true,
 }) {
   const { region, money, local, toStored, today, example } = useRegion();
   const { ids: favoriteIds, toggle: toggleFavorite } = useFavorites();
@@ -197,10 +198,10 @@ function WorkerExplorer({
   };
 
   return (
-    <div className="grid lg:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(380px,440px)_1fr]">
+    <div className={showMap ? "grid lg:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(380px,440px)_1fr]" : "mx-auto w-full max-w-7xl"}>
       {/* ------------------------------ list ------------------------------ */}
-      <section className="order-2 flex min-h-0 flex-col bg-paper lg:order-1 lg:border-r lg:border-line">
-        <div className="space-y-4 p-4 lg:flex-1 lg:overflow-y-auto">
+      <section className={showMap ? "order-2 flex min-h-0 flex-col bg-paper lg:order-1 lg:border-r lg:border-line" : "flex flex-col"}>
+        <div className={showMap ? "space-y-4 p-4 lg:flex-1 lg:overflow-y-auto" : "space-y-4 p-4 sm:p-6"}>
           <LocationStatus {...location} />
 
           {tracker}
@@ -337,7 +338,7 @@ function WorkerExplorer({
             </div>
           )}
 
-          <div className="space-y-3 pb-4">
+          <div className={showMap ? "space-y-3 pb-4" : "grid gap-4 pb-4 sm:grid-cols-2 xl:grid-cols-3"}>
             {rows.map(({ worker, km }, i) => (
               <div key={worker.id} className="stagger-in" style={{ "--i": Math.min(i, 8) }}>
               <WorkerCard
@@ -359,7 +360,7 @@ function WorkerExplorer({
         </div>
       </section>
 
-      {/* ------------------------------ map ------------------------------- */}
+      {showMap && (
       <section className="relative order-1 h-[55vh] min-h-[340px] lg:order-2 lg:h-auto">
         <ErrorBoundary
           fallback={(error) => (
@@ -402,6 +403,7 @@ function WorkerExplorer({
           locked={locked}
         />
       </section>
+      )}
 
       {reviewsWorker && (
         <ReviewsPanel

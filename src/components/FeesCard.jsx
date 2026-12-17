@@ -6,10 +6,10 @@ import FeeBadge from "./FeeBadge";
 import { Spinner } from "./Loader";
 import { reportFeesPaid } from "../services/feeService";
 import { useRegion } from "../context/RegionContext";
-import { MAX_UNPAID_JOBS, OWNER_PAYMENTS, OWNER_UPI, PLATFORM_FEE, summarizeFees, upiLink, validRef } from "../utils/fees";
+import { MAX_UNPAID_JOBS, OWNER_PAYMENTS, OWNER_UPI, PLATFORM_COMMISSION_RATE, summarizeFees, upiLink, validRef } from "../utils/fees";
 import { toMillis } from "../utils/time";
 
-/** The worker's flat per-job fees: what's owed, how to pay it, and the history. */
+/** The worker's 5% commissions: what's owed, how to pay it, and the history. */
 export default function FeesCard({ fees, loading, error }) {
   const { region, money, dayMonth } = useRegion();
   const day = (ts) => {
@@ -69,8 +69,7 @@ export default function FeesCard({ fees, loading, error }) {
     <section className="surface p-4 sm:p-5" aria-label="Platform fees">
       <h2 className="text-xl font-bold">Platform fees</h2>
       <p className="mt-1 text-sm text-muted">
-        WorkerConnect charges a flat <b className="text-ink">{rupees(PLATFORM_FEE)}</b> for every job you complete.
-        Nothing is charged until a job is finished.
+        WorkerConnect charges a <b className="text-ink">{(PLATFORM_COMMISSION_RATE * 100).toFixed(0)}% commission</b> on the agreed service price of each completed job. Your total due is calculated automatically. Nothing is charged until a job is finished.
       </p>
 
       {error && <p role="alert" className="mt-3 rounded-xl bg-[#f7e4e8] p-3 text-sm font-semibold text-bad">{error}</p>}
@@ -176,7 +175,7 @@ export default function FeesCard({ fees, loading, error }) {
         <p className="mt-4 rounded-xl bg-[#dcf2e8] p-3 text-sm font-semibold text-[#17825c]">
           {reported.length > 0
             ? `Thanks. ${rupees(reportedAmount)} is waiting for us to confirm.`
-            : "You're all paid up. A fee is added when you complete a job."}
+            : "You're all paid up. A 5% commission is added when you complete a job."}
         </p>
       )}
 
@@ -192,7 +191,7 @@ export default function FeesCard({ fees, loading, error }) {
               <li key={f.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">Job for {f.customerName || "a customer"}</span>
-                  <span className="text-xs text-muted">{day(f.createdAt)}</span>
+                  <span className="text-xs text-muted">{day(f.createdAt)}{Number.isFinite(Number(f.serviceAmount)) ? ` · 5% of ${rupees(f.serviceAmount)}` : " · Earlier fee"}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
                   <b>{rupees(f.amount)}</b>

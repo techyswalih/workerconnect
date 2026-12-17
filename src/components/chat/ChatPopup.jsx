@@ -78,41 +78,41 @@ export default function ChatPopup({ booking, role, onClose }) {
 
   return (
     <section
-      className="fixed bottom-4 right-4 z-[100] animate-[popIn_.2s_ease-out] flex h-[min(520px,calc(100dvh-2rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#4a3c18] bg-[#111111] text-[#d4af37] shadow-2xl"
+      className="fixed bottom-4 right-4 z-[100] animate-[popIn_.2s_ease-out] flex h-[min(520px,calc(100dvh-2rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#111111] text-[#00F0FF] shadow-2xl"
       role="dialog"
       aria-label={`Chat with ${contactName}`}
     >
-      <header className="flex items-center gap-3 border-b border-[#4a3c18] bg-[#1a1608] px-4 py-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#d4af37] text-black"><FaComments /></span>
+      <header className="flex items-center gap-3 border-b border-[#1E3A5F] bg-[#0C152B] px-4 py-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#00F0FF] text-black"><FaComments /></span>
         <div className="min-w-0 flex-1">
           <h2 className="truncate font-display text-lg font-extrabold text-3d-sm">{contactName}</h2>
-          <p className="text-xs text-[#a8893a]">Private booking chat</p>
+          <p className="text-xs text-[#38BDF8]">Private booking chat</p>
         </div>
-        <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-[#d4af37] hover:bg-[#4a3c18]" aria-label="Close chat">
+        <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-lg text-[#00F0FF] hover:bg-[#1E3A5F]" aria-label="Close chat">
           <FaTimes />
         </button>
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto p-3">
         {opening ? (
-          <p className="py-8 text-center text-sm text-[#a8893a]">Opening conversation…</p>
+          <p className="py-8 text-center text-sm text-[#38BDF8]">Opening conversation…</p>
         ) : !conversationId ? (
-          <p className="py-8 text-center text-sm text-[#a8893a]">The conversation couldn't be opened.</p>
+          <p className="py-8 text-center text-sm text-[#38BDF8]">The conversation couldn't be opened.</p>
         ) : messages.length ? messages.map((message) => (
           <div key={message.id} className={`flex ${message.senderId === user?.uid ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${message.senderId === user?.uid ? "bg-[#d4af37] text-black" : "bg-[#1a1608] text-[#d4af37]"}`}>
+            <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${message.senderId === user?.uid ? "bg-[#00F0FF] text-black" : "bg-[#0C152B] text-[#00F0FF]"}`}>
               <p className="whitespace-pre-wrap break-words">{message.text}</p>
-              <p className="mt-1 text-right text-[10px] text-[#a8893a]">
+              <p className="mt-1 text-right text-[10px] text-[#38BDF8]">
                 {(message.createdAt?.toDate ? time(message.createdAt.toDate()) : "") || "Sending…"}
               </p>
             </div>
           </div>
         )) : (
-          <p className="py-8 text-center text-sm text-[#a8893a]">No messages yet. Send the first message.</p>
+          <p className="py-8 text-center text-sm text-[#38BDF8]">No messages yet. Send the first message.</p>
         )}
       </div>
 
-      <form onSubmit={submit} className="flex gap-2 border-t border-[#4a3c18] bg-[#1a1608] p-3">
+      <form onSubmit={submit} className="flex gap-2 border-t border-[#1E3A5F] bg-[#0C152B] p-3">
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -120,13 +120,13 @@ export default function ChatPopup({ booking, role, onClose }) {
           disabled={!conversationId || opening || sending}
           placeholder="Write a message…"
           aria-label="Write a message"
-          className="min-w-0 flex-1 rounded-xl border border-[#4a3c18] bg-black px-3 py-2 text-sm text-[#d4af37] outline-none placeholder:text-[#7a6428] focus:border-[#d4af37]"
+          className="min-w-0 flex-1 rounded-xl border border-[#1E3A5F] bg-black px-3 py-2 text-sm text-[#00F0FF] outline-none placeholder:text-[#7a6428] focus:border-[#00F0FF]"
         />
         <button
           type="submit"
           disabled={!conversationId || opening || sending || !draft.trim()}
           aria-label="Send message"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#d4af37] text-black hover:bg-[#f0d070] disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#00F0FF] text-black hover:bg-[#67E8F9] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <FaPaperPlane />
         </button>

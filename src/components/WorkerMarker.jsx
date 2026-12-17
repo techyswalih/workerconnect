@@ -1,57 +1,145 @@
-import { useMemo } from "react";
-import { OverlayViewF } from "@react-google-maps/api";
+import {
+  GoogleMap,
+  Marker,
+  DirectionsRenderer,
+  useJsApiLoader,
+} from "@react-google-maps/api";
 
-import { getTrade } from "../utils/professions";
+import { useEffect, useState } from "react";
+import WorkerMarker from "./WorkerMarker";
 
-/**
- * Trade-coloured pin. The wrapper has a fixed size so the map can anchor it
- * correctly; the "selected" state only scales the inner element.
- */
-function WorkerMarker({ worker, selected = false, onClick }) {
-  const position = useMemo(
-    () => ({ lat: Number(worker.lat), lng: Number(worker.lng) }),
-    [worker.lat, worker.lng]
-  );
-  const trade = getTrade(worker.profession);
-  const Icon = trade.icon;
+const containerStyle = {
+  width: "100%",
+  height: "500px",
+  borderRadius: "15px",
+};
+
+function WorkerMap({
+  workers,
+  customerLocation,
+  currentBooking,
+  onWorkerClick,
+}) {
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey:
+      import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+  });
+
+  const [directions, setDirections] = useState(null);
+
+  useEffect(() => {
+    if (
+      !window.google ||
+      !currentBooking ||
+      currentBooking.status !== "accepted" ||
+      !currentBooking.workerLat ||
+      !currentBooking.workerLng ||
+      !customerLocation
+    ) {
+      return;
+    }
+
+    const service =
+      new window.google.maps.DirectionsService();
+
+    service.route(
+      {
+        origin: {
+          lat: Number(currentBooking.workerLat),
+          lng: Number(currentBooking.workerLng),
+        },
+        destination: customerLocation,
+        travelMode:
+          window.google.maps.TravelMode.DRIVING,
+      },
+      (result, status) => {
+        if (
+          status ===
+          window.google.maps.DirectionsStatus.OK
+        ) {
+          setDirections(result);
+        }
+      }
+    );
+  }, [currentBooking, customerLocation]);
+
+  if (!isLoaded) {
+    return <h2>Loading Map...</h2>;
+  }
 
   return (
-    <OverlayViewF
-      position={position}
-      mapPaneName="overlayMouseTarget"
-      zIndex={selected ? 50 : 10}
-      getPixelPositionOffset={() => ({ x: -22, y: -54 })}
+    <GoogleMap
+      mapContainerStyle={containerStyle}
+      center={
+        customerLocation || {
+          lat: 11.2588,
+          lng: 75.7804,
+        }
+      }
+      zoom={13}
     >
-      <button
-        type="button"
-        onClick={() => onClick?.(worker)}
-        aria-label={`${worker.name}, ${worker.profession}`}
-        title={`${worker.name} · ${worker.profession}`}
-        className="relative block h-[54px] w-11 cursor-pointer"
-      >
-        <span
-          className="absolute inset-x-0 bottom-0 flex flex-col items-center transition-transform duration-150"
-          style={{
-            transform: selected ? "scale(1.25)" : "scale(1)",
-            transformOrigin: "50% 100%",
-          }}
-        >
-          <span
-            className="tile3d grid h-10 w-10 place-items-center rounded-full border-[3px] border-white text-base"
-            style={{ background: trade.color, color: trade.onColor }}
-          >
-            <Icon aria-hidden="true" />
-          </span>
-          <span
-            aria-hidden="true"
-            className="-mt-[3px] h-0 w-0 border-x-[7px] border-t-[9px] border-x-transparent"
-            style={{ borderTopColor: "#fff" }}
+      {/* Customer */}
+
+      {customerLocation && (
+        <Marker
+          position={customerLocation}
+          icon="http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+        />
+      )}
+
+      {/* Nearby Workers */}
+
+      {workers.map((worker) => (
+        <WorkerMarker
+          key={worker.id}
+          worker={worker}
+          onClick={onWorkerClick}
+        />
+      ))}
+
+      {/* Live Worker */}
+
+      {currentBooking &&
+        currentBooking.status ===
+          "accepted" &&
+        currentBooking.workerLat &&
+        currentBooking.workerLng && (
+          <Marker
+            position={{
+              lat: Number(
+                currentBooking.workerLat
+              ),
+              lng: Number(
+                currentBooking.workerLng
+              ),
+            }}
+            icon={{
+              url: "/car.png",
+              scaledSize:
+                new window.google.maps.Size(
+                  50,
+                  50
+                ),
+            }}
           />
-        </span>
-        <span aria-hidden="true" className="absolute -bottom-0.5 left-1/2 h-2 w-6 -translate-x-1/2 rounded-full bg-ink/35 blur-[2px]" />
-      </button>
-    </OverlayViewF>
+        )}
+
+      {/* Blue Route */}
+
+      {directions && (
+        <DirectionsRenderer
+          directions={directions}
+          options={{
+            polylineOptions: {
+              strokeColor: "#2563eb",
+              strokeWeight: 6,
+            },
+            suppressMarkers: true,
+          }}
+        />
+      )}
+    </GoogleMap>
   );
 }
 
-export default WorkerMarker;
+export default WorkerMap;

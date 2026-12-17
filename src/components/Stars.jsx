@@ -13,7 +13,7 @@ export function Stars({ value = 0, size = 16, className = "" }) {
       className={`relative inline-block leading-none ${className}`}
       style={{ fontSize: size }}
     >
-      <span className="flex w-max gap-0.5 text-[#d4af37]">
+      <span className="flex w-max gap-0.5 text-[#00F0FF]">
         {FIVE.map((i) => (
           <FaStar key={i} />
         ))}

@@ -40,9 +40,9 @@ export default function LiveCar({ target, heading, title }) {
   const carIcon = useMemo(
     () => ({
       path: CAR_PATH,
-      fillColor: "#d4af37",
+      fillColor: "#00F0FF",
       fillOpacity: 1,
-      strokeColor: "#0a0a0a",
+      strokeColor: "#050A18",
       strokeWeight: 2,
       scale: 1.7,
       rotation: heading,
@@ -55,7 +55,7 @@ export default function LiveCar({ target, heading, title }) {
       g?.SymbolPath
         ? {
             path: g.SymbolPath.CIRCLE,
-            fillColor: "#d4af37",
+            fillColor: "#00F0FF",
             fillOpacity: 0.28,
             strokeWeight: 0,
             scale: 22,

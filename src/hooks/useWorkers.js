@@ -5,22 +5,13 @@ import { db } from "../services/firebase";
 import { useNow } from "./useNow";
 import { isOnline } from "../utils/presence";
 
-import { toMillis } from "../utils/time";
-import { ONLINE_WINDOW_MS } from "../utils/presence";
 
 const finite = (v) => v != null && v !== "" && Number.isFinite(Number(v));
 
 /**
- * The worker's CURRENT position, or null when there is no fresh live fix.
- * The city saved at sign-up (lat/lng) is deliberately never used for distance.
+ * Public discovery uses the worker's saved service-area coordinates.
+ * Precise live GPS is kept private and is shared only through accepted bookings.
  */
-function livePosition(w, now) {
-  if (!finite(w.liveLat) || !finite(w.liveLng)) return null;
-  const at = toMillis(w.liveUpdatedAt);
-  if (!at || now - at > ONLINE_WINDOW_MS) return null;
-  return { lat: Number(w.liveLat), lng: Number(w.liveLng), at };
-}
-
 /**
  * Workers who are online right now, live: they appear and disappear as they
  * switch online or offline, with no refresh needed.
@@ -46,14 +37,13 @@ export function useWorkers() {
     );
   }, []);
 
-  // Online workers with a fresh live fix. lat/lng are replaced by the live position, so every
-  // consumer (pins, distance, sorting) automatically uses where the worker is right now.
+  // Show online workers at their saved service-area location. Never expose precise
+  // live GPS in the public workers collection; accepted bookings carry live tracking.
   const workers = useMemo(
     () =>
       all.flatMap((w) => {
-        if (!isOnline(w, now)) return [];
-        const pos = livePosition(w, now);
-        return pos ? [{ ...w, lat: pos.lat, lng: pos.lng, liveAt: pos.at, areaLabel: w.location }] : [];
+        if (!isOnline(w, now) || !finite(w.lat) || !finite(w.lng)) return [];
+        return [{ ...w, lat: Number(w.lat), lng: Number(w.lng), areaLabel: w.location }];
       }),
     [all, now]
   );

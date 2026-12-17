@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Marketplace — WorkerConnect 3D</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2563EB',
+        'neon-cyan': '#00F0FF',
+        'cyan-glow': '#38BDF8',
+        'violet-accent': '#7C3AED',
+        'violet-glow': '#A78BFA',
+        'metallic-silver': '#CBD5E1',
+        'navy-deep': '#050A18',
+        'charcoal': '#0C152B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#052E16',
+        'on-success-container': '#4ADE80',
+        'warning': '#EA580C',
+        'on-warning': '#212121',
+        'warning-container': '#431407',
+        'on-warning-container': '#FB923C',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0284C7',
+        'light-on-secondary': '#131313',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1326',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#38BDF8',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#050A18',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#00F0FF',
+        'dark-on-secondary': '#050A18',
+        'dark-secondary-container': '#0F294A',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#050A18',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#050A18',
+        'dark-surface-dim': '#030712',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#070D1F',
+        'dark-surface-container-low': '#0C152B',
+        'dark-surface-container': '#111C38',
+        'dark-surface-container-high': '#18264A',
+        'dark-surface-container-highest': '#21325E',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#050A18',
+        'dark-inverse-primary': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    .text-3d { text-shadow: 0 2px 0 rgba(30, 58, 138, 0.7), 0 4px 0 rgba(3, 7, 18, 0.95), 0 10px 24px rgba(0, 240, 255, 0.25); }
+    .btn-3d-primary { border-top: 1px solid rgba(186, 230, 253, 0.65); box-shadow: 0 5px 0 #002682, 0 12px 26px -4px rgba(0, 240, 255, 0.38); transition: transform 0.14s ease; }
+    .btn-3d-primary:hover { transform: translateY(-2px); }
+    .btn-3d-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #002682; }
+    .btn-3d-secondary { border-top: 1px solid rgba(203, 213, 225, 0.35); box-shadow: 0 4px 0 #070D1F, 0 8px 16px -4px rgba(0, 0, 0, 0.5); transition: transform 0.14s ease; }
+    .btn-3d-secondary:hover { transform: translateY(-2px); }
+    .btn-3d-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #070D1F; }
+    .panel-3d { box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(203, 213, 225, 0.18); transition: transform 0.25s ease, border-color 0.25s ease; }
+    .panel-3d:hover { transform: translateY(-5px) rotateX(2deg); border-color: rgba(0, 240, 255, 0.45); }
+    .holo-grid { background-image: linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px); background-size: 32px 32px; }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 holo-grid opacity-40"></div>
+
+    <header class="sticky top-3 z-50 mx-auto w-full max-w-7xl px-gutter-md sm:px-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md rounded-xl border border-neon-cyan/30 bg-dark-surface-container/85 px-gutter-md py-3 shadow-2xl backdrop-blur-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="grid h-10 w-10 place-items-center rounded-md border border-neon-cyan/60 bg-electric-blue text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface text-3d" data-design-text-token="headline-sm">WorkerConnect</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="btn-3d-secondary rounded-md border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">3D Map View</button>
+          <button type="button" class="btn-3d-primary rounded-md bg-electric-blue px-gutter-md py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Dashboard</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto w-full max-w-7xl flex-1 px-gutter-md py-gutter-xl sm:px-gutter-lg flex flex-col gap-gutter-xl">
+      <div>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-3d mb-gutter-xs" data-design-text-token="display-md">3D Worker Marketplace</h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Filter verified professionals by trade, proximity, rating, and upfront daily rate.</p>
+      </div>
+
+      <!-- 3D Filter Bar -->
+      <section class="panel-3d grid grid-cols-1 gap-gutter-md rounded-xl border border-neon-cyan/35 bg-dark-surface-container/85 p-gutter-md backdrop-blur-xl md:grid-cols-12">
+        <div class="md:col-span-4 relative flex items-center">
+          <span class="material-symbols-outlined pointer-events-none absolute left-3.5 text-neon-cyan" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search trade or skill..." aria-label="Search trade" class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest py-2.5 pl-11 pr-gutter-md font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+        </div>
+        <div class="md:col-span-3">
+          <select aria-label="Location" class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            <option>Sector 4 (Within 3 km)</option>
+            <option>Central Zone (Within 5 km)</option>
+          </select>
+        </div>
+        <div class="md:col-span-3">
+          <select aria-label="Profession" class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface focus:border-neon-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+            <option>All Professions</option>
+            <option>Electrician</option>
+            <option>Plumber</option>
+            <option>Carpenter</option>
+            <option>Mechanic</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <button type="button" class="btn-3d-primary w-full rounded-md bg-electric-blue py-2.5 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Apply Filters</button>
+        </div>
+      </section>
+
+      <!-- Marketplace 3D Worker Grid (Abstract Holographic Icons Only) -->
+      <section class="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+        <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-neon-cyan/35 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <div>
+            <div class="mb-gutter-md flex items-start justify-between">
+              <div class="grid h-14 w-14 place-items-center rounded-xl border border-neon-cyan/60 bg-dark-surface-container-lowest">
+                <span class="material-symbols-outlined text-headline-md text-neon-cyan" aria-hidden="true">bolt</span>
+              </div>
+              <span class="rounded-full bg-success-container px-2.5 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Online • 1.2 km</span>
+            </div>
+            <h2 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Verified Electrician • Node 01</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">8 yrs exp • Wiring, Switchboards, Inverters</p>
+            <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">4.9 ★ (142)</span>
+              <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹650 / visit</span>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+            <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">View Profile</button>
+            <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+          </footer>
+        </article>
+
+        <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-neon-cyan/35 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <div>
+            <div class="mb-gutter-md flex items-start justify-between">
+              <div class="grid h-14 w-14 place-items-center rounded-xl border border-cyan-glow/60 bg-dark-surface-container-lowest">
+                <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">plumbing</span>
+              </div>
+              <span class="rounded-full bg-success-container px-2.5 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Online • 2.1 km</span>
+            </div>
+            <h2 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Verified Plumber • Node 02</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">9 yrs exp • Leaks, Water Pumps, Fittings</p>
+            <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">4.8 ★ (214)</span>
+              <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹700 / visit</span>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+            <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">View Profile</button>
+            <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+          </footer>
+        </article>
+
+        <article class="panel-3d flex h-full flex-col justify-between rounded-xl border border-violet-glow/35 bg-dark-surface-container/90 p-gutter-lg backdrop-blur-xl">
+          <div>
+            <div class="mb-gutter-md flex items-start justify-between">
+              <div class="grid h-14 w-14 place-items-center rounded-xl border border-violet-glow/60 bg-dark-surface-container-lowest">
+                <span class="material-symbols-outlined text-headline-md text-violet-glow" aria-hidden="true">ac_unit</span>
+              </div>
+              <span class="rounded-full bg-success-container px-2.5 py-1 font-label text-label-md text-on-success-container" data-design-text-token="label-md">Online • 0.8 km</span>
+            </div>
+            <h2 class="font-title text-title-lg text-dark-on-surface mb-1" data-design-text-token="title-lg">Nearby Technician • Node 03</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">6 yrs exp • AC Servicing, Gas Refill, Fridges</p>
+            <div class="flex items-center justify-between mb-gutter-lg tabular-nums">
+              <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">4.9 ★ (98)</span>
+              <span class="font-mono text-mono-md text-neon-cyan" data-design-text-token="mono-md">₹550 / visit</span>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+            <button type="button" class="btn-3d-secondary flex-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-high py-2 font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">View Profile</button>
+            <button type="button" class="btn-3d-primary flex-1 rounded-md bg-electric-blue py-2 font-label text-label-lg text-dark-on-primary-container" data-design-text-token="label-lg">Book Now</button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
-import { FaComments } from "react-icons/fa";
+import { FaComments, FaHistory, FaSatelliteDish, FaUserCheck } from "react-icons/fa";
 
 import Navbar from "../components/Navbar";
+import { Cube3D, FloatingCubes, Stat3D } from "../components/Objects3D";
 import WorkerExplorer from "../components/WorkerExplorer";
 import BookingTracker from "../components/BookingTracker";
 import PhoneBanner from "../components/PhoneBanner";
@@ -121,6 +122,32 @@ function CustomerDashboard() {
   return (
     <div className="min-h-screen">
       <Navbar />
+      {!active && (
+        <section className="relative mx-auto mt-6 w-full max-w-7xl px-4 sm:px-6" aria-label="Dashboard overview">
+          <div className="panel-3d relative overflow-hidden p-6 sm:p-8">
+            <FloatingCubes />
+            <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan">Customer command centre</p>
+                <h1 className="text-3d mt-2 text-3xl font-extrabold sm:text-4xl">
+                  {profile?.name ? `Welcome, ${profile.name.split(" ")[0]}.` : "Welcome back."}
+                </h1>
+                <p className="mt-3 max-w-xl text-on-surface-variant">
+                  Pick a worker below and send a request. Your live map appears here the moment you book.
+                </p>
+                <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  <Stat3D icon={FaSatelliteDish} label="Workers online" value={loading ? "…" : workers.length} />
+                  <Stat3D icon={FaHistory} label="Bookings" value={bookings.length} tone="violet" />
+                  <Stat3D icon={FaUserCheck} label="Completed" value={bookings.filter((b) => b.status === "completed").length} tone="green" />
+                </div>
+              </div>
+              <div className="hidden justify-center lg:flex">
+                <div className="float-y py-6"><Cube3D size={150} duration={18} /></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
       <WorkerExplorer
         workers={workers}
         loading={loading}
@@ -131,6 +158,7 @@ function CustomerDashboard() {
         onBook={book}
         busyId={busyId}
         locked={!!active}
+        showMap={!!active}
         rebook={rebook}
         initialQuery={params.get("q") || ""}
         tracker={
@@ -226,7 +254,7 @@ function CustomerDashboard() {
           onClick={() => setChatOpen(true)}
           aria-label={`Message ${active.workerName || "worker"}`}
           title="Message worker"
-          className="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#d4af37] text-xl text-black shadow-xl transition hover:bg-[#f0d070] focus:outline-none focus:ring-4 focus:ring-[#d4af37]/40"
+          className="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#00F0FF] text-xl text-black shadow-xl transition hover:bg-[#67E8F9] focus:outline-none focus:ring-4 focus:ring-[#00F0FF]/40"
         >
           <FaComments />
         </button>
